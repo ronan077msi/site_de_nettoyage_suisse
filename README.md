@@ -31,7 +31,7 @@ Les photos de chantier illustrent les métiers. Elles ne représentent pas une l
 
 | Visuel | Source |
 | --- | --- |
-| Accueil | [Mikael Blomkvist, Pexels](https://www.pexels.com/photo/people-doing-work-in-the-construction-site-8961526/) |
+| Accueil | [Women in Orange Uniform Cleaning the Floor, Pexels](https://www.pexels.com/photo/women-in-orange-uniform-cleaning-the-floor-6195277/) |
 | Peinture | [Pexels, photo 6474301](https://www.pexels.com/photo/a-man-working-at-a-construction-site-6474301/) |
 | Construction et rénovation | [Pexels, photo 7031405](https://www.pexels.com/photo/modern-residential-house-facade-in-countryside-7031405/) |
 | Maçonnerie | [GOWTHAM AGM, Pexels](https://www.pexels.com/photo/close-up-of-man-building-bricks-wall-19688828/) |

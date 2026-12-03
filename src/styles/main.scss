@@ -1,5 +1,5 @@
-// Hallmark — composition éditoriale, bleu chantier et accent jaune.
-// Revue — accès direct à la demande, photographies documentaires et grille aérée.
+/*! Hallmark · v2.0.0 · redesign: full · genre: editorial · theme: Formwork, drawing · draw: 976906 · hero: corridor adapté · job: hire · signature: équipe de nettoyage */
+// Critique : les lignes de séparation structurent le catalogue, la photo montre le geste et le formulaire commence par le projet.
 @import "bootstrap/scss/functions";
 @import "variables";
 @import "bootstrap/scss/variables";
@@ -40,15 +40,23 @@
   --white: #{$white};
   --ink: #{$ink};
   --paper: #{$paper};
+  --mint: #{$mint};
   --muted: #{$muted};
   --soft: #{$soft};
   --line: #{$line};
+  --field-line: #{$field-line};
   --error: #{$error};
   --accent-light: #{$accent-light};
   --head-font: #{$head-font};
   --body-font: #{$body-font};
   --section-space: #{$space-section};
   --radius: #{$radius};
+  --control-radius: 0.45rem;
+  --card-gap: clamp(1rem, 2vw, 1.5rem);
+  --layout-gap: clamp(1.65rem, 5vw, 4.75rem);
+  --motion-quick: 180ms;
+  --motion-enter: 280ms;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --shell: 81rem;
   --gutter: clamp(1.1rem, 4.4vw, 4.5rem);
   --shadow: 0 15px 28px -22px rgb(17 36 56 / 26%);
@@ -58,7 +66,7 @@ html, body { overflow-x: clip; }
 html { scroll-padding-top: 6.25rem; }
 body { font-family: var(--body-font); line-height: 1.62; }
 h1, h2, h3 { font-family: var(--head-font); font-weight: 800; line-height: 1.09; min-width: 0; overflow-wrap: break-word; }
-h1, h2 { letter-spacing: -0.05em; }
+h1, h2 { letter-spacing: -0.05em; text-wrap: balance; }
 h2 { font-size: clamp(2rem, 4.3vw, 3.45rem); max-width: 22ch; margin-bottom: 1rem; }
 h3 { font-size: clamp(1.16rem, 1.65vw, 1.38rem); letter-spacing: -0.025em; }
 img { display: block; max-width: 100%; }
@@ -67,6 +75,7 @@ figcaption { margin-top: 0.5rem; color: var(--muted); font-size: 0.85rem; }
 ::selection { background: var(--yellow); color: var(--navy); }
 :is(a, button, input, select, textarea):focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
 :is(a, button) { touch-action: manipulation; }
+.accordion-collapse.collapsing, .navbar-collapse.collapsing { transition: none; }
 a { color: var(--blue); text-underline-offset: 0.19em; }
 .shell { width: min(100%, var(--shell)); margin-inline: auto; padding-inline: var(--gutter); }
 .section { padding-block: var(--section-space); }

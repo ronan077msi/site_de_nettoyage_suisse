@@ -3,6 +3,33 @@ import '../styles/main.scss';
 
 document.documentElement.classList.add('js');
 
+const revealItems = document.querySelectorAll('.service-grid > div, .steps > li');
+if (revealItems.length && 'IntersectionObserver' in window &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const revealObserver = new IntersectionObserver((entries) => {
+    let delay = 0;
+    for (const { isIntersecting, target } of entries) {
+      if (!isIntersecting) continue;
+      revealObserver.unobserve(target);
+      if (target.matches(':focus-within')) continue;
+
+      const finishReveal = () => {
+        target.classList.remove('is-revealing');
+        target.style.removeProperty('--reveal-delay');
+        target.removeEventListener('animationend', finishReveal);
+        target.removeEventListener('animationcancel', finishReveal);
+      };
+      target.addEventListener('animationend', finishReveal);
+      target.addEventListener('animationcancel', finishReveal);
+      target.style.setProperty('--reveal-delay', `${delay}ms`);
+      target.classList.add('is-revealing');
+      delay = Math.min(delay + 45, 90);
+    }
+  }, { threshold: 0.12 });
+
+  for (const item of revealItems) revealObserver.observe(item);
+}
+
 const menu = document.querySelector('#site-menu');
 if (menu) {
   menu.addEventListener('click', (event) => {
