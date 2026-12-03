@@ -27,7 +27,7 @@ jobs:
       - name: Adapter les liens internes au chemin GitHub Pages
         run: |
           find dist -name '*.html' -exec sed -i -E \
-            's|href="/(contact/|mentions-legales/|confidentialite/|#|")|href="/site_de_nettoyage_suisse/\1|g' {} +
+            's~href="/(contact/|mentions-legales/|confidentialite/|#|")~href="/site_de_nettoyage_suisse/\1~g' {} +
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
