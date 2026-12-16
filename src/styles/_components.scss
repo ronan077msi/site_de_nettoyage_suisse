@@ -1,34 +1,22 @@
-.site-header { position: sticky; z-index: 1050; top: 0; background: var(--white); border-bottom: 1px solid var(--line); }
-.site-header .navbar { min-height: 4.6rem; padding-block: 0.65rem; justify-content: space-between; }
-.brand { display: inline-flex; align-items: center; gap: 0.65rem; color: var(--ink); font: 800 1.26rem var(--head-font); text-decoration: none; letter-spacing: -0.045em; white-space: nowrap; }
-.brand b { color: var(--blue); }
-.brand-mark {
-  display: inline-grid;
-  width: 2rem;
-  aspect-ratio: 1;
-  place-items: center;
-  background: var(--navy);
-  border-radius: 0.3rem;
-
-  &::before {
-    content: "";
-    width: 0.96rem;
-    height: 0.96rem;
-    background: var(--yellow);
-    clip-path: polygon(0 45%, 50% 0, 100% 45%, 100% 100%, 62% 100%, 62% 56%, 38% 56%, 38% 100%, 0 100%);
-  }
-}
-.navbar-toggler { position: relative; width: 3rem; height: 3rem; color: var(--ink); border: 1px solid var(--line); }
-.navbar-toggler span { display: block; width: 1.2rem; height: 2px; margin: auto; background: currentColor; box-shadow: 0 -6px currentColor, 0 6px currentColor; }
+/*! Hallmark · v2.0.0 · redesign: component · genre: editorial · theme: Formwork (existing palette) · job: hire · signature: Nettoyage Vaud sparkle */
+// Critique : le signe maison et le lien generique ne disaient pas nettoyage; la navigation reste claire et conserve ses destinations.
+.site-header { position: fixed; z-index: 1050; inset: 0 0 auto; width: 100%; background: var(--white); border-bottom: 1px solid var(--line); box-shadow: 0 4px 18px -16px var(--navy); }
+.site-header .navbar { min-height: 4.6rem; padding-block: 0.4rem; justify-content: space-between; }
+.brand { display: inline-flex; align-items: center; color: var(--ink); text-decoration: none; flex: 0 0 auto; }
+.brand-logo { display: block; width: 7rem; max-height: 3.3rem; height: auto; object-fit: contain; object-position: left center; }
+.footer-logo { display: block; width: 11rem; max-width: 100%; height: auto; }
+.navbar-toggler { position: relative; width: 2.9rem; height: 2.9rem; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 0.7rem; }
+.navbar-toggler span { display: block; width: 1.15rem; height: 2px; margin: auto; background: currentColor; box-shadow: 0 -6px currentColor, 0 6px currentColor; }
 .navbar-toggler:focus-visible { outline: 3px solid var(--blue); box-shadow: none; }
-.navbar-collapse { max-height: calc(100dvh - 5rem); overflow-y: auto; }
+.navbar-collapse { max-height: calc(100dvh - 4.6rem); overflow-y: auto; }
 html:not(.js) .navbar-toggler { display: none; }
 html:not(.js) .navbar-collapse { display: block; max-height: none; }
 html:not(.js) .accordion-collapse { display: block; }
-.navbar-nav { margin-block: 0.7rem; }
-.navbar-nav a { display: flex; align-items: center; min-height: 2.75rem; padding: 0.25rem 0.5rem; color: var(--ink); font-size: 0.96rem; font-weight: 700; text-decoration: none; }
-.navbar-nav a[aria-current] { color: var(--blue); text-decoration: underline; }
-.header-cta { margin-bottom: 0.45rem; }
+.navbar-nav { margin-block: 0.7rem; gap: 0.18rem; }
+.navbar-nav a { display: flex; align-items: center; min-height: 2.8rem; padding: 0.45rem 0.75rem; color: var(--ink); font-size: 0.94rem; font-weight: 700; text-decoration: none; border-radius: 0.55rem; }
+.navbar-nav a[aria-current] { color: var(--green); background: var(--mint); }
+.header-cta { margin-bottom: 0.35rem; white-space: nowrap; }
+.navbar-collapse.show { margin-top: 0.45rem; padding: 0.7rem; background: var(--paper); border: 1px solid var(--line); border-radius: 0.9rem; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem; }
 .action { display: inline-flex; align-items: center; justify-content: center; padding: 0.68rem 1.15rem; min-height: 3.15rem; border-radius: var(--control-radius); border: 1px solid transparent; font: 800 0.94rem/1.3 var(--head-font); text-align: center; text-decoration: none; transition: transform var(--motion-quick) var(--ease-out); }
 .action--blue { background: var(--blue); color: var(--white); }
@@ -59,13 +47,14 @@ html:not(.js) .accordion-collapse { display: block; }
 
 @media (min-width: 576px) { .footer-grid { grid-template-columns: 1.3fr 1fr 1fr; } }
 @media (min-width: 1200px) {
-  .navbar-collapse { overflow: visible; }
+  .navbar-collapse, .navbar-collapse.show { display: flex; margin: 0; padding: 0; overflow: visible; background: transparent; border: 0; }
   html:not(.js) .navbar-collapse { display: flex; }
-  .navbar-nav { margin: 0 auto; column-gap: clamp(0.12rem, 1vw, 1.15rem); }
+  .navbar-nav { margin: 0 auto; column-gap: clamp(0.08rem, 0.8vw, 0.9rem); }
+  .navbar-nav a { min-height: 2.75rem; padding-inline: 0.62rem; }
   .header-cta { margin: 0; max-width: 16rem; }
 }
 @media (hover: hover) {
   .action--blue:hover { background: var(--blue-hover); color: var(--white); }
   .action--ghost:hover { background: var(--white); color: var(--blue-hover); }
-  .navbar-nav a:hover { color: var(--blue); text-decoration: underline; }
+  .navbar-nav a:hover { color: var(--green); background: var(--mint); }
 }

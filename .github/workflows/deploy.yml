@@ -1,4 +1,4 @@
-name: Publier Travaux Vaud
+name: Publier PN Services
 
 on:
   push:
@@ -24,6 +24,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build -- --base=/site_de_nettoyage_suisse/
+        env:
+          SITE_URL: https://${{ github.repository_owner }}.github.io/site_de_nettoyage_suisse/
       - name: Adapter les liens internes au chemin GitHub Pages
         run: |
           find dist -name '*.html' -exec sed -i -E \

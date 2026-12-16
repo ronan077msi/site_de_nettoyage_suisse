@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#112438">
-  <meta name="description" content="Décrivez votre projet de travaux dans le canton de Vaud et demandez gratuitement une mise en relation avec un artisan partenaire.">
+  <meta name="description" content="Demandez une mise en relation pour un nettoyage ponctuel ou r&#233;gulier dans le canton de Vaud. Pr&#233;cisez votre commune et votre besoin.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_CH">
-  <meta property="og:site_name" content="Travaux Vaud">
-  <meta property="og:title" content="Demande gratuite de mise en relation | Travaux Vaud">
-  <meta property="og:description" content="Décrivez votre projet de travaux dans le canton de Vaud et demandez gratuitement une mise en relation avec un artisan partenaire.">
+  <meta property="og:site_name" content="PN Services">
+  <meta property="og:title" content="Demander un nettoyage dans le canton de Vaud | PN Services">
+  <meta property="og:description" content="Demandez une mise en relation avec un professionnel pour un nettoyage ponctuel ou r&#233;gulier dans le canton de Vaud.">
   <!-- seo -->
-  <title>Demande gratuite de mise en relation | Travaux Vaud</title>
+  <title>Demander un nettoyage dans le canton de Vaud | PN Services</title>
   <script type="module" src="/src/js/main.js"></script>
   <script type="module" src="/src/js/contact.js"></script>
 </head>
@@ -19,7 +19,7 @@
 <!-- header -->
 <main id="contenu" tabindex="-1">
   <section class="contact-hero">
-    <div class="shell contact-intro"><h1>Parlons de votre projet</h1><p>Décrivez vos besoins dans le canton de Vaud. Nous étudierons votre demande et vous orienterons vers un professionnel adapté.</p></div>
+    <div class="shell contact-intro"><h1>Demandez une mise en relation pour un nettoyage dans le canton de Vaud</h1><p>Indiquez le type de nettoyage souhaité et votre commune dans le canton de Vaud. Nous étudierons votre demande et vous orienterons vers un professionnel du nettoyage adapté.</p></div>
   </section>
   <section class="section section--paper contact-section" aria-labelledby="demande">
     <div class="shell contact-layout">
@@ -27,12 +27,12 @@
         <h2 id="demande">Votre demande de mise en relation</h2>
         <p id="form-availability" class="availability">Le service d’envoi du formulaire n’est pas encore disponible.</p>
         <p>Les champs sont obligatoires, sauf mention contraire.</p>
-        <fieldset><legend>Informations sur les travaux</legend><div class="row g-3">
-          <div class="col-md-6"><label class="form-label" for="travaux">Nature des travaux</label><select name="travaux" id="travaux" class="form-select" required aria-describedby="travaux-erreur" data-error="Sélectionnez une option."><option value="">Sélectionnez une option</option><option value="peinture">Peinture intérieure ou extérieure</option><option value="peinture-interieure">Peinture intérieure</option><option value="peinture-exterieure">Peinture extérieure</option><option value="construction">Construction neuve</option><option value="renovation">Rénovation</option><option value="maconnerie">Maçonnerie</option><option value="carrelage">Carrelage et faïence</option><option value="platrerie">Plâtrerie, isolation ou façade</option><option value="platre-seul">Plâtrerie</option><option value="isolation">Isolation</option><option value="enduit">Enduit de façade</option><option value="nettoyage">Nettoyage</option><option value="autres">Autres</option></select><p class="field-error" id="travaux-erreur" hidden></p></div>
-          <div class="col-md-6"><label class="form-label" for="frequence">Type de projet</label><select name="frequence" id="frequence" class="form-select" required aria-describedby="frequence-erreur" data-error="Sélectionnez une option."><option value="">Sélectionnez une option</option><option value="ponctuel">Ponctuel</option><option value="regulier">Régulier</option></select><p class="field-error" id="frequence-erreur" hidden></p></div>
+        <fieldset><legend>Votre besoin de nettoyage</legend><div class="row g-3">
+          <div class="col-md-6"><label class="form-label" for="travaux">Type de nettoyage</label><select name="travaux" id="travaux" class="form-select" required aria-describedby="travaux-erreur" data-error="Sélectionnez une option."><option value="">Sélectionnez une option</option><option value="nettoyage">Nettoyage ponctuel</option><option value="entretien">Entretien r&#233;gulier du logement</option><option value="demenagement">Nettoyage apr&#232;s d&#233;m&#233;nagement</option><option value="autres">Autre besoin de nettoyage</option></select><p class="field-error" id="travaux-erreur" hidden></p></div>
+          <div class="col-md-6"><label class="form-label" for="frequence">Fr&#233;quence souhait&#233;e</label><select name="frequence" id="frequence" class="form-select" required aria-describedby="frequence-erreur" data-error="Sélectionnez une option."><option value="">Sélectionnez une option</option><option value="ponctuel">Ponctuel</option><option value="r&#233;gulier">Régulier</option></select><p class="field-error" id="frequence-erreur" hidden></p></div>
           <div class="col-md-6"><label class="form-label" for="delai">Délai souhaité</label><select name="delai" id="delai" class="form-select" required aria-describedby="delai-erreur" data-error="Sélectionnez une option."><option value="">Sélectionnez une option</option><option value="des-que-possible">Dès que possible</option><option value="un-mois">Dans le mois</option><option value="trois-mois">Dans les trois mois</option><option value="plus-tard">Plus tard</option><option value="a-definir">À définir</option></select><p class="field-error" id="delai-erreur" hidden></p></div>
           <div class="col-md-6"><label class="form-label" for="budget">Budget estimatif en CHF (facultatif)</label><input class="form-control" id="budget" name="budget" type="text"   maxlength="60" aria-describedby="budget-erreur" data-error="Renseignez ce champ."><p class="field-error" id="budget-erreur" hidden></p></div>
-          <div class="col-12"><label class="form-label" for="description">Description détaillée du projet</label><textarea class="form-control" name="description" id="description" rows="5" required maxlength="4000" aria-describedby="description-erreur" data-error="Décrivez les travaux que vous souhaitez réaliser." placeholder="Par exemple, les pièces concernées, les dimensions ou les travaux souhaités."></textarea><p class="field-error" id="description-erreur" hidden></p></div>
+          <div class="col-12"><label class="form-label" for="description">Description de votre besoin</label><textarea class="form-control" name="description" id="description" rows="5" required maxlength="4000" aria-describedby="description-erreur" data-error="Décrivez le nettoyage souhaité." placeholder="Précisez les pièces concernées, la fréquence ou les particularités du logement."></textarea><p class="field-error" id="description-erreur" hidden></p></div>
         </div></fieldset>
         <fieldset><legend>Informations personnelles</legend><div class="row g-3">
           <div class="col-md-6"><label class="form-label" for="nom">Nom</label><input class="form-control" id="nom" name="nom" type="text" autocomplete="family-name" required maxlength="80" aria-describedby="nom-erreur" data-error="Renseignez ce champ."><p class="field-error" id="nom-erreur" hidden></p></div>
@@ -50,8 +50,8 @@
         <noscript><p>Activez JavaScript pour utiliser le formulaire.</p></noscript>
       </form>
       <aside class="contact-side" aria-labelledby="engagements">
-        <h2 id="engagements">Un interlocuteur pour vos travaux</h2>
-        <ul class="feature-list"><li>Mise en relation gratuite.</li><li>Artisans partenaires sélectionnés.</li><li>Une demande traitée dès que possible.</li><li>Un accompagnement dans votre démarche.</li></ul>
+        <h2 id="engagements">Un interlocuteur pour votre nettoyage</h2>
+        <ul class="feature-list"><li>Mise en relation gratuite.</li><li>Orientation selon votre besoin et votre commune.</li><li>Délai selon la disponibilité des professionnels.</li><li>Vous restez libre de donner suite.</li></ul>
         <div class="contact-address"><h3>Coordonnées</h3><!-- business --></div>
       </aside>
     </div>
