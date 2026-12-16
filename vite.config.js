@@ -63,7 +63,7 @@ export default defineConfig(({ mode }) => {
           const indexable = published && routes.includes(route);
           return html.replace('<!-- header -->', () => header)
             .replace('<!-- footer -->', () => read('./src/footer.html'))
-            .replace('<!-- business -->', () => info || '<p>Canton de Vaud, Suisse</p>')
+            .replace('<!-- business -->', () => info || '<p>Les coordonnées seront communiquées avant la mise en ligne du site.</p>')
             .replace('<!-- publisher -->', () => info || '<p>Les coordonnées de l’exploitant seront renseignées avant la publication du site.</p>')
             .replace('<!-- seo -->', () => indexable
               ? `<link rel="canonical" href="${escapeHtml(pageUrl(route))}"><meta property="og:url" content="${escapeHtml(pageUrl(route))}">`

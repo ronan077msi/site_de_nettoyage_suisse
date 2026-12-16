@@ -27,8 +27,9 @@ Les photographies illustrent le nettoyage; elles ne constituent pas des témoign
 
 | Visuel | Source |
 | --- | --- |
-| Accueil | [Women in Orange Uniform Cleaning the Floor, Pexels](https://www.pexels.com/photo/women-in-orange-uniform-cleaning-the-floor-6195277/) |
-| Nettoyage | [Helena Lopes, Pexels](https://www.pexels.com/photo/woman-cleaning-a-living-room-27176671/) |
+| Accueil | `img_heros.jpeg` |
+| Mise en relation | `img_mise_en_relation.jpeg` |
+| Services de nettoyage | `img_services.jpeg` |
 | Lavaux | [Severin.stalder, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Lake_Geneva_with_Vineyards_in_Lavaux.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 
-Les photos Pexels suivent la [licence Pexels](https://www.pexels.com/license/). Les licences OFL des polices sont conservées dans `src/assets/` et copiées dans le build.
+Les trois visuels de nettoyage sont conservés à la racine du projet et servent d’illustrations. Les licences OFL des polices sont conservées dans `src/assets/` et copiées dans le build.
