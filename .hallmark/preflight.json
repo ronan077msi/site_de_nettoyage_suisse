@@ -1,0 +1,22 @@
+{
+  "scanned": "2026-12-17",
+  "findings": {
+    "fonts": "Manrope headings and DM Sans body are already declared in src/styles/main.scss.",
+    "palette": "Navy, navy secondary, gold, white, and soft neutrals are tokenized in src/styles/main.scss and src/styles/_variables.scss.",
+    "motion": "The card is static; no new motion is needed.",
+    "spacing": "Existing spacing and radius tokens are used by the contact card.",
+    "framework": "Vite with Sass and Bootstrap; contact card is in contact/index.html and styled in src/styles/_pages.scss."
+  },
+  "preserve": [
+    "Home hero heading, lead, actions and existing image.",
+    "Existing contact card structure and four service commitments.",
+    "Existing Coordonnées heading and business information placeholder.",
+    "Current Formwork navy and gold palette.",
+    "Home closing section and footer content."
+  ],
+  "introduce": [
+    "Slightly reduce home hero headline and lead sizing and give the image a smaller desktop track with a shallower crop.",
+    "Set the Coordonnées heading to the existing white color token for contrast on the navy card.",
+    "Use the white surface and dark text for the home closing section while retaining navy secondary for the footer."
+  ]
+}

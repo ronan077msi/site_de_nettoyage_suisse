@@ -31,16 +31,30 @@ if (revealItems.length && 'IntersectionObserver' in window &&
 }
 
 const menu = document.querySelector('#site-menu');
-if (menu) {
+const menuToggle = document.querySelector('[aria-controls="site-menu"]');
+if (menu && menuToggle) {
+  const setMenuOpen = (isOpen, returnFocus = false) => {
+    menu.classList.toggle('is-open', isOpen);
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
+    if (returnFocus) menuToggle.focus();
+  };
+
+  menuToggle.addEventListener('click', () => {
+    setMenuOpen(menuToggle.getAttribute('aria-expanded') !== 'true');
+  });
   menu.addEventListener('click', (event) => {
-    if (event.target.closest('a') && menu.classList.contains('show')) {
-      Collapse.getOrCreateInstance(menu, { toggle: false }).hide();
+    if (event.target.closest('a') && menuToggle.getAttribute('aria-expanded') === 'true') {
+      setMenuOpen(false);
     }
   });
   menu.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && menu.classList.contains('show')) {
-      Collapse.getOrCreateInstance(menu, { toggle: false }).hide();
-      document.querySelector('[aria-controls="site-menu"]').focus();
+    if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+      setMenuOpen(false, true);
     }
+  });
+
+  const desktopNavigation = window.matchMedia('(min-width: 1200px)');
+  desktopNavigation.addEventListener('change', (event) => {
+    if (event.matches) setMenuOpen(false);
   });
 }

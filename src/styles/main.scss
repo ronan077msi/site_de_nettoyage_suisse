@@ -61,7 +61,7 @@
 
 html, body { overflow-x: clip; }
 html { scroll-padding-top: 6.25rem; }
-body { padding-block-start: 4.6rem; font-family: var(--body-font); line-height: 1.62; }
+body { padding-block-start: 4.8rem; font-family: var(--body-font); line-height: 1.62; }
 h1, h2, h3 { font-family: var(--head-font); font-weight: 800; line-height: 1.09; min-width: 0; overflow-wrap: break-word; }
 h1, h2 { letter-spacing: -0.05em; text-wrap: balance; }
 h2 { font-size: clamp(2rem, 4.3vw, 3.45rem); max-width: 22ch; margin-bottom: 1rem; }
@@ -73,7 +73,7 @@ figcaption { margin-top: 0.5rem; color: var(--color-muted); font-size: 0.85rem; 
 :is(a, button, input, select, textarea):focus-visible { outline: 3px solid var(--color-navy); outline-offset: 4px; }
 :is(.site-header, .hero, .contact-hero, .final-cta, .contact-side, .site-footer) :is(a, button, input, select, textarea):focus-visible { outline-color: var(--color-gold-highlight); }
 :is(a, button) { touch-action: manipulation; }
-.accordion-collapse.collapsing, .navbar-collapse.collapsing { transition: none; }
+.accordion-collapse.collapsing { transition: none; }
 a { color: var(--color-ink); text-decoration-color: var(--color-gold-hover); text-underline-offset: 0.19em; }
 a:hover { color: var(--color-navy-secondary); text-decoration-color: var(--color-gold); }
 .shell { width: min(100%, var(--shell)); margin-inline: auto; padding-inline: var(--gutter); }
