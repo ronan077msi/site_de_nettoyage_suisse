@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0F1E36">
-  <meta name="description" content="Demandez une mise en relation pour un nettoyage ponctuel ou r&#233;gulier. Pr&#233;cisez votre commune et votre besoin.">
+  <meta name="description" content="Demandez un devis pour un nettoyage, un nettoyage avant état des lieux ou un débarras avec PN Services.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_CH">
   <meta property="og:site_name" content="PN Services">
-  <meta property="og:title" content="Demander un nettoyage pr&#232;s de chez vous | PN Services">
-  <meta property="og:description" content="Demandez une mise en relation avec un professionnel pour un nettoyage ponctuel ou r&#233;gulier, selon votre commune et les disponibilit&#233;s.">
+  <meta property="og:title" content="Demander un devis nettoyage ou débarras | PN Services">
+  <meta property="og:description" content="Décrivez le service souhaité et recevez la suite de votre demande de devis PN Services.">
   <!-- seo -->
-  <title>Demander un nettoyage près de chez vous | PN Services</title>
+  <title>Demander un devis nettoyage ou débarras | PN Services</title>
   <script type="module" src="/src/js/main.js"></script>
   <script type="module" src="/src/js/contact.js"></script>
 </head>
@@ -20,43 +20,61 @@
 <main id="contenu" tabindex="-1">
   <section class="contact-hero">
     <div class="shell contact-intro">
-      <div class="contact-copy"><h1>Demandez une mise en relation pour un nettoyage près de chez vous</h1><p>Indiquez le type de nettoyage souhaité et votre commune. Nous étudierons les disponibilités des professionnels du nettoyage pour vous orienter.</p></div>
-      <figure class="contact-hero-media"><img src="/img_header_contact.jpeg" width="1344" height="756" alt="Deux personnes échangent dans une pièce lumineuse" fetchpriority="high"></figure>
+      <div class="contact-copy"><p class="eyebrow">Devis PN Services</p><h1>Parlons de votre prestation</h1><p>Choisissez le service et donnez-nous les informations utiles. PN Services vous répond au moyen de contact indiqué.</p></div>
+      <figure class="contact-hero-media"><img src="/img_Votre%20service%20de%20nettoyage.jpeg" width="1344" height="756" alt="Nettoyage d’un meuble dans un logement" fetchpriority="high"></figure>
     </div>
   </section>
-  <section class="section section--paper contact-section" aria-labelledby="demande">
+  <section class="section section--paper contact-section">
     <div class="shell contact-layout">
       <form class="project-form" id="project-form" method="post" novalidate aria-describedby="form-availability">
-        <h2 id="demande">Votre demande de mise en relation</h2>
-        <p id="form-availability" class="availability">Le service d’envoi du formulaire n’est pas encore disponible.</p>
-        <p>Les champs sont obligatoires, sauf mention contraire.</p>
-        <fieldset><legend>Votre besoin de nettoyage</legend><div class="row g-3">
-          <div class="col-md-6"><label class="form-label" for="travaux">Type de nettoyage</label><select name="travaux" id="travaux" class="form-select" required aria-describedby="travaux-erreur" data-error="Sélectionnez une option."><option value="">Sélectionnez une option</option><option value="nettoyage">Nettoyage ponctuel</option><option value="entretien">Entretien r&#233;gulier du logement</option><option value="demenagement">Nettoyage apr&#232;s d&#233;m&#233;nagement</option><option value="autres">Autre besoin de nettoyage</option></select><p class="field-error" id="travaux-erreur" hidden></p></div>
-          <div class="col-md-6"><label class="form-label" for="frequence">Fr&#233;quence souhait&#233;e</label><select name="frequence" id="frequence" class="form-select" required aria-describedby="frequence-erreur" data-error="Sélectionnez une option."><option value="">Sélectionnez une option</option><option value="ponctuel">Ponctuel</option><option value="r&#233;gulier">Régulier</option></select><p class="field-error" id="frequence-erreur" hidden></p></div>
-          <div class="col-md-6"><label class="form-label" for="delai">Délai souhaité</label><select name="delai" id="delai" class="form-select" required aria-describedby="delai-erreur" data-error="Sélectionnez une option."><option value="">Sélectionnez une option</option><option value="des-que-possible">Dès que possible</option><option value="un-mois">Dans le mois</option><option value="trois-mois">Dans les trois mois</option><option value="plus-tard">Plus tard</option><option value="a-definir">À définir</option></select><p class="field-error" id="delai-erreur" hidden></p></div>
-          <div class="col-md-6"><label class="form-label" for="budget">Budget estimatif en CHF (facultatif)</label><input class="form-control" id="budget" name="budget" type="text"   maxlength="60" aria-describedby="budget-erreur" data-error="Renseignez ce champ."><p class="field-error" id="budget-erreur" hidden></p></div>
-          <div class="col-12"><label class="form-label" for="description">Description de votre besoin</label><textarea class="form-control" name="description" id="description" rows="5" required maxlength="4000" aria-describedby="description-erreur" data-error="Décrivez le nettoyage souhaité." placeholder="Précisez les pièces concernées, la fréquence ou les particularités du logement."></textarea><p class="field-error" id="description-erreur" hidden></p></div>
+        <h2 id="demande" tabindex="-1">Demander mon devis</h2>
+        <p id="form-availability" class="availability" role="status">Le formulaire de devis est indisponible pour le moment.</p>
+        <p>Les champs marqués * sont obligatoires. Vous pouvez laisser un seul moyen de contact.</p>
+        <fieldset><legend>Votre prestation</legend><div class="row g-3">
+          <div class="col-12"><label class="form-label" for="service">Service souhaité *</label><select name="service" id="service" class="form-select" required aria-describedby="service-erreur" data-error="Choisissez le service souhaité."><option value="">Choisissez un service</option><option value="nettoyage">Nettoyage de logement</option><option value="etat-des-lieux">Nettoyage avant état des lieux</option><option value="debarras">Débarras</option></select><p class="field-error" id="service-erreur" hidden></p></div>
+          <div class="col-12"><label class="form-label" for="date-souhaitee">Date souhaitée <span class="optional-label">(facultatif)</span></label><input class="form-control" id="date-souhaitee" name="date_souhaitee" type="date" autocomplete="off"></div>
+          <div class="col-12"><label class="form-label" for="description">Détails utiles <span class="optional-label">(facultatif)</span></label><textarea class="form-control" name="description" id="description" rows="4" maxlength="2000" placeholder="Ex. pièces à nettoyer, tâches attendues ou volume à débarrasser."></textarea></div>
         </div></fieldset>
-        <fieldset><legend>Informations personnelles</legend><div class="row g-3">
-          <div class="col-md-6"><label class="form-label" for="nom">Nom</label><input class="form-control" id="nom" name="nom" type="text" autocomplete="family-name" required maxlength="80" aria-describedby="nom-erreur" data-error="Renseignez ce champ."><p class="field-error" id="nom-erreur" hidden></p></div>
-          <div class="col-md-6"><label class="form-label" for="prenom">Prénom</label><input class="form-control" id="prenom" name="prenom" type="text" autocomplete="given-name" required maxlength="80" aria-describedby="prenom-erreur" data-error="Renseignez ce champ."><p class="field-error" id="prenom-erreur" hidden></p></div>
-          <div class="col-12"><label class="form-label" for="adresse">Adresse</label><input class="form-control" id="adresse" name="adresse" type="text" autocomplete="street-address" required maxlength="160" aria-describedby="adresse-erreur" data-error="Renseignez ce champ."><p class="field-error" id="adresse-erreur" hidden></p></div>
-          <div class="col-md-6"><label class="form-label" for="code-postal">Code postal</label><input class="form-control" id="code-postal" name="code-postal" type="text" autocomplete="postal-code" required inputmode="numeric" pattern="[0-9]{4}" maxlength="4" aria-describedby="code-postal-erreur" data-error="Indiquez le code postal suisse à quatre chiffres."><p class="field-error" id="code-postal-erreur" hidden></p></div>
-          <div class="col-md-6"><label class="form-label" for="ville">Ville</label><input class="form-control" id="ville" name="ville" type="text" autocomplete="address-level2" required maxlength="100" aria-describedby="ville-erreur" data-error="Renseignez ce champ."><p class="field-error" id="ville-erreur" hidden></p></div>
-          <div class="col-md-6"><label class="form-label" for="telephone">Téléphone</label><input class="form-control" id="telephone" name="telephone" type="tel" autocomplete="tel" required pattern="\+?[0-9][0-9 .\(\)\-]{5,29}" maxlength="31" aria-describedby="telephone-erreur" data-error="Saisissez un numéro de téléphone valide, avec indicatif si nécessaire."><p class="field-error" id="telephone-erreur" hidden></p></div>
-          <div class="col-md-6"><label class="form-label" for="email">Adresse e-mail</label><input class="form-control" id="email" name="email" type="email" autocomplete="email" required maxlength="254" aria-describedby="email-erreur" data-error="Indiquez une adresse e-mail valide."><p class="field-error" id="email-erreur" hidden></p></div>
+        <fieldset><legend>Vos coordonnées</legend><div class="row g-3">
+          <div class="col-12"><label class="form-label" for="nom">Nom *</label><input class="form-control" id="nom" name="nom" type="text" autocomplete="name" required maxlength="100" aria-describedby="nom-erreur" data-error="Indiquez votre nom."><p class="field-error" id="nom-erreur" hidden></p></div>
+          <div class="col-md-6"><label class="form-label" for="email">E-mail</label><input class="form-control" id="email" name="email" type="email" autocomplete="email" maxlength="254" aria-describedby="email-erreur contact-erreur"><p class="field-error" id="email-erreur" hidden></p></div>
+          <div class="col-md-6"><label class="form-label" for="telephone">Téléphone</label><input class="form-control" id="telephone" name="telephone" type="tel" autocomplete="tel" inputmode="tel" maxlength="31" pattern="\+?[0-9][0-9 .()\-]{5,29}" aria-describedby="telephone-erreur contact-erreur"><p class="field-error" id="telephone-erreur" hidden></p></div>
+          <div class="col-12"><p class="field-error" id="contact-erreur" hidden>Indiquez au moins un e-mail ou un numéro de téléphone valide.</p></div>
         </div></fieldset>
-        <div class="form-check consent"><input class="form-check-input" type="checkbox" id="consentement" name="consentement" value="oui" required aria-describedby="consentement-erreur" data-error="Acceptez le traitement des données pour envoyer la demande."><label class="form-check-label" for="consentement">J’accepte le traitement de mes données pour cette demande, conformément à la <a href="/confidentialite/">politique de confidentialité</a>.</label><p class="field-error" id="consentement-erreur" hidden></p></div>
-        <p class="privacy-note">Vos informations sont utilisées uniquement pour traiter votre demande et vous mettre en relation avec des professionnels adaptés.</p>
-        <button class="action action--primary" type="submit" disabled>Envoyer ma demande gratuitement</button>
+        <div class="form-check consent"><input class="form-check-input" type="checkbox" id="consentement" name="consentement" value="oui" required aria-describedby="consentement-erreur" data-error="Acceptez l’utilisation de vos coordonnées pour répondre à cette demande."><label class="form-check-label" for="consentement">J’accepte que PN Services utilise mes coordonnées pour répondre à cette demande, conformément à la <a href="#confidentialite">politique de confidentialité</a>. *</label><p class="field-error" id="consentement-erreur" hidden></p></div>
+        <p class="privacy-note">Vos informations servent à traiter votre demande de devis.</p>
+        <button class="action action--primary" type="submit" disabled>Envoyer ma demande de devis</button>
+        <div class="quote-contact"><!-- quote-contact --></div>
         <p class="form-feedback" id="form-feedback" role="status" aria-live="polite" aria-atomic="true"></p>
-        <noscript><p>Activez JavaScript pour utiliser le formulaire.</p></noscript>
+        <noscript><p>Activez JavaScript pour utiliser le formulaire de devis.</p></noscript>
       </form>
-      <aside class="contact-side" aria-labelledby="engagements">
-        <h2 id="engagements">Un interlocuteur pour votre nettoyage</h2>
-        <ul class="feature-list"><li>Mise en relation gratuite.</li><li>Orientation selon votre besoin et votre commune.</li><li>Délai selon la disponibilité des professionnels.</li><li>Vous restez libre de donner suite.</li></ul>
-        <div class="contact-address"><h3>Coordonnées</h3><!-- business --></div>
+      <aside class="contact-side" aria-labelledby="etapes-devis">
+        <h2 id="etapes-devis">Votre devis en 3 étapes</h2>
+        <ol class="quote-steps"><li>Choisissez le service.</li><li>Décrivez les détails qui influencent le devis.</li><li>PN Services vous répond au moyen de contact indiqué.</li></ol>
+        <p>Le prix et le périmètre de la prestation sont précisés avant toute confirmation.</p>
       </aside>
+    </div>
+  </section>
+  <section class="section section--paper" aria-labelledby="informations-legales">
+    <div class="shell legal legal-disclosures">
+      <h2 id="informations-legales">Informations légales</h2>
+      <details id="mentions-legales">
+        <summary>Mentions légales</summary>
+        <div class="legal-disclosure-content">
+          <h3>Exploitant du site</h3><!-- publisher -->
+          <h3>Activités présentées</h3><p>PN Services présente des prestations de nettoyage de logement, de nettoyage avant état des lieux et de débarras.</p>
+          <h3>Photographies</h3><p>Les photographies illustrent les prestations et ne constituent pas des témoignages ni des résultats de chantiers réalisés par PN Services.</p>
+        </div>
+      </details>
+      <details id="confidentialite">
+        <summary>Politique de confidentialité</summary>
+        <div class="legal-disclosure-content">
+          <h3>Responsable du traitement</h3><p>Les données sont traitées par PN Services. Les coordonnées de l’exploitant figurent dans les mentions légales ci-dessus.</p>
+          <h3>Données et finalités</h3><p>Les informations indiquées dans le formulaire servent à examiner votre demande de devis, à vous recontacter et à préparer la prestation demandée.</p>
+          <h3>Destinataires</h3><p>Les données sont traitées par PN Services et, lorsque cela est nécessaire au fonctionnement du site ou au traitement de la demande, par les prestataires techniques concernés. Les outils réellement utilisés, les durées de conservation et les droits applicables doivent être précisés avant publication.</p>
+          <h3>Vos demandes</h3><p>Vous pouvez adresser vos questions concernant le traitement de vos données aux coordonnées de l’exploitant indiquées dans les mentions légales.</p>
+        </div>
+      </details>
     </div>
   </section>
 </main>

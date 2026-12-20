@@ -3,6 +3,13 @@ import '../styles/main.scss';
 
 document.documentElement.classList.add('js');
 
+const openDisclosureFromHash = () => {
+  const target = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+  if (target instanceof HTMLDetailsElement) target.open = true;
+};
+openDisclosureFromHash();
+window.addEventListener('hashchange', openDisclosureFromHash);
+
 const revealItems = document.querySelectorAll('.service-grid > div, .steps > li');
 if (revealItems.length && 'IntersectionObserver' in window &&
     !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -47,7 +54,13 @@ if (menu && menuToggle) {
       setMenuOpen(false);
     }
   });
-  menu.addEventListener('keydown', (event) => {
+  document.addEventListener('pointerdown', (event) => {
+    if (!menu.contains(event.target) && !menuToggle.contains(event.target)) setMenuOpen(false);
+  });
+  document.addEventListener('focusin', (event) => {
+    if (!menu.contains(event.target) && !menuToggle.contains(event.target)) setMenuOpen(false);
+  });
+  document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
       setMenuOpen(false, true);
     }

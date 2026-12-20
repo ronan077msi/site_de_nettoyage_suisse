@@ -31,6 +31,10 @@
 
 :root {
   --color-navy: #{$navy};
+  --nav-glass-tint: #{rgba($navy, .76)};
+  --nav-glass-glint: #{rgba($white, .14)};
+  --nav-glass-rim: #{rgba($white, .27)};
+  --nav-glass-shade: #{rgba($navy, .35)};
   --color-navy-secondary: #{$navy-secondary};
   --color-gold: #{$gold};
   --color-gold-hover: #{$gold-hover};
@@ -60,8 +64,12 @@
 }
 
 html, body { overflow-x: clip; }
-html { scroll-padding-top: 6.25rem; }
-body { padding-block-start: 4.8rem; font-family: var(--body-font); line-height: 1.62; }
+html { --header-space: 5.1rem; scroll-padding-top: calc(var(--header-space) + 1rem); }
+body { font-family: var(--body-font); line-height: 1.62; }
+@media (max-width: 1199.98px) {
+  html:not(.js) body { --header-space: 0rem; background: var(--color-navy); }
+  html:not(.js) main { background: var(--color-white); }
+}
 h1, h2, h3 { font-family: var(--head-font); font-weight: 800; line-height: 1.09; min-width: 0; overflow-wrap: break-word; }
 h1, h2 { letter-spacing: -0.05em; text-wrap: balance; }
 h2 { font-size: clamp(2rem, 4.3vw, 3.45rem); max-width: 22ch; margin-bottom: 1rem; }

@@ -1,6 +1,6 @@
 # PN Services
 
-Site en français romand pour les demandes de nettoyage ponctuel ou régulier dans le canton de Vaud. PN Services facilite gratuitement la mise en relation avec des professionnels du nettoyage.
+Site commercial pour les prestations directes de nettoyage de logement, de nettoyage avant état des lieux et de débarras.
 
 ## Lancer le site
 
@@ -11,25 +11,46 @@ npm run build
 npm run preview
 ```
 
-## SEO et publication
+## Vérifier le parcours de devis
 
-Sans `SITE_URL`, la prévisualisation reste en `noindex` et le sitemap est vide. Le workflow GitHub Pages renseigne l'URL canonique avec le chemin du projet, puis génère les canoniques, `robots.txt` et le sitemap des pages publiques. Pour un autre domaine, renseigner `SITE_URL` avec sa base HTTPS, chemin compris si le site n'est pas à la racine.
+Le smoke test utilise Chrome en mode headless et un endpoint local fictif ; il ne transmet aucune demande réelle.
 
-Les coordonnées de l'exploitant sont injectées depuis les variables `BUSINESS_*`. Elles doivent être renseignées avec les informations réelles avant publication.
+```sh
+npm.cmd run build -- --mode smoke --base=/site_de_nettoyage_suisse/
+node conversion-smoke.mjs
+npm.cmd run build
+node conversion-smoke.mjs --no-endpoint
+```
+
+Le premier parcours vérifie les CTA, le service prérempli, la validation, l’accusé de réception simulé et l’état d’erreur. Le second vérifie que le formulaire reste désactivé et affiche son indisponibilité sans endpoint.
+
+## Pages publiques
+
+- `/` — accueil et présentation des trois prestations.
+- `/contact/` — formulaire de devis et informations légales/confidentialité accessibles par ancres.
+
+## Publication et référencement
+
+Renseigner `SITE_URL` pour produire les canonicals, `robots.txt` et le sitemap des pages publiques. Sans cette variable, le build de prévisualisation reste en `noindex`.
+
+Le workflow GitHub Pages lit `VITE_FORM_ENDPOINT` depuis les secrets GitHub. Cet endpoint doit accepter un POST `multipart/form-data` et répondre en HTTP 2xx avec `{"ok": true}` après réception effective de la demande. Sans endpoint, le bouton de formulaire reste désactivé et l’interface indique que les devis en ligne ne sont pas disponibles.
+
+Le workflow lit aussi `BUSINESS_EMAIL` et `BUSINESS_PHONE` depuis les variables GitHub pour les informations légales de la page contact. Vérifier ces valeurs et le service de réception avant publication.
 
 ## Formulaire
 
-`VITE_FORM_ENDPOINT` configure le service de réception. Le navigateur envoie un POST `multipart/form-data`; le service doit répondre en HTTP 2xx avec `{"ok": true}` après réception effective. Valider les champs et le consentement côté serveur, limiter les abus et adapter la politique de confidentialité aux pratiques réelles.
+Le formulaire demande le service, une date facultative, des détails facultatifs, le nom et au moins un moyen de contact valide (e-mail ou téléphone). La confirmation et l’événement `quote_request_received` ne sont déclenchés qu’après une réponse serveur confirmant `{ "ok": true }`.
+
+Le service de réception doit vérifier les champs côté serveur, protéger les données, prévenir les envois abusifs et suivre la politique de confidentialité réelle.
 
 ## Crédits photographiques
 
-Les photographies illustrent le nettoyage; elles ne constituent pas des témoignages ni une liste de partenaires.
+Les photographies illustrent les prestations ; elles ne constituent ni des témoignages ni des résultats de chantiers réalisés par PN Services.
 
 | Visuel | Source |
 | --- | --- |
 | Accueil | `img_heros.jpeg` |
-| Mise en relation | `img_mise_en_relation.jpeg` |
-| Services de nettoyage | `img_services.jpeg` |
-| Lavaux | [Severin.stalder, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Lake_Geneva_with_Vineyards_in_Lavaux.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| Services | `img_services.jpeg` |
+| Contact et détails de prestation | `img_Votre service de nettoyage.jpeg` |
 
-Les trois visuels de nettoyage sont conservés à la racine du projet et servent d’illustrations. Les licences OFL des polices sont conservées dans `src/assets/` et copiées dans le build.
+Les licences OFL des polices sont conservées dans `src/assets/` et copiées dans le build.

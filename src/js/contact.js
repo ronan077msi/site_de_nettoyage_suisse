@@ -1,79 +1,120 @@
 const form = document.querySelector('#project-form');
-const send = form.querySelector('[type="submit"]');
-const availability = document.querySelector('#form-availability');
-const feedback = document.querySelector('#form-feedback');
-const category = form.elements.namedItem('travaux');
-const options = [...category.options];
-const requested = new URLSearchParams(location.search).get('travaux');
-if (options.some((option) => option.value === requested)) category.value = requested;
 
-let endpoint;
-try {
-  const configured = import.meta.env.VITE_FORM_ENDPOINT?.trim();
-  if (configured) endpoint = new URL(configured, location.origin);
-  if (endpoint && endpoint.protocol !== 'https:' && endpoint.origin !== location.origin) endpoint = undefined;
-} catch {
-  endpoint = undefined;
-}
-const fields = Array.from(form.querySelectorAll('input, select, textarea'));
-const defaultLabel = send.textContent;
-send.disabled = false;
-availability.hidden = Boolean(endpoint);
+if (form) {
+  const send = form.querySelector('[type="submit"]');
+  const availability = document.querySelector('#form-availability');
+  const feedback = document.querySelector('#form-feedback');
+  const service = form.elements.namedItem('service');
+  const email = form.elements.namedItem('email');
+  const telephone = form.elements.namedItem('telephone');
+  const contactError = document.querySelector('#contact-erreur');
 
-function validate(field) {
-  if (field.required && !['checkbox', 'select-one'].includes(field.type)) {
-    field.setCustomValidity(field.value.trim() ? '' : 'Renseignez ce champ.');
+  const requestedService = new URLSearchParams(location.search).get('service');
+  if ([...service.options].some((option) => option.value === requestedService)) {
+    service.value = requestedService;
   }
-  const error = document.querySelector('#' + field.id + '-erreur');
-  const valid = field.validity.valid;
-  field.classList.toggle('is-invalid', !valid);
-  if (valid) field.removeAttribute('aria-invalid');
-  else field.setAttribute('aria-invalid', 'true');
-  if (error) {
-    error.hidden = valid;
-    error.textContent = valid ? '' : field.dataset.error;
-  }
-  return valid;
-}
 
-form.addEventListener('input', (event) => {
-  if (event.target.hasAttribute('aria-invalid')) validate(event.target);
-});
+  const requestedFrequency = new URLSearchParams(location.search).get('frequence');
+  const description = form.elements.namedItem('description');
+  if (requestedFrequency && description) {
+    description.value = requestedFrequency === 'regulier'
+      ? 'Je souhaite un entretien régulier.'
+      : 'Je souhaite un nettoyage ponctuel.';
+  }
 
-form.addEventListener('submit', async (event) => {
-  event.preventDefault();
-  if (send.disabled) return;
-  feedback.textContent = '';
-  const invalid = fields.filter((field) => !validate(field));
-  if (invalid.length) {
-    feedback.textContent = 'Vérifiez les champs signalés avant de poursuivre.';
-    invalid[0].focus();
-    return;
-  }
-  if (!endpoint) {
-    feedback.textContent = 'L’envoi est indisponible pour le moment. Votre demande n’a pas été transmise.';
-    return;
-  }
-  send.disabled = true;
-  form.setAttribute('aria-busy', 'true');
-  send.textContent = 'Envoi en cours…';
+  let endpoint;
   try {
-    const response = await fetch(endpoint, {
-      method: 'POST',
-      body: new FormData(form),
-      headers: { Accept: 'application/json' },
-      signal: AbortSignal.timeout(15000),
-    });
-    if (!response.ok) throw new Error('Échec de l’envoi');
-    const result = await response.json();
-    if (result?.ok !== true) throw new Error('Réception non confirmée');
-    form.reset();
-    feedback.textContent = 'Votre demande a bien été reçue. Nous allons l’étudier.';
+    const configured = import.meta.env.VITE_FORM_ENDPOINT?.trim();
+    if (configured) endpoint = new URL(configured, location.origin);
+    if (endpoint && endpoint.protocol !== 'https:' && endpoint.origin !== location.origin) endpoint = undefined;
   } catch {
-    feedback.textContent = 'Nous n’avons pas pu confirmer la réception. Vos informations sont encore dans le formulaire.';
-  } finally {
-    form.removeAttribute('aria-busy');
-    send.textContent = defaultLabel;
-    send.disabled = false;
+    endpoint = undefined;
   }
-});
+
+  const fields = [...form.querySelectorAll('input, select, textarea')];
+  const defaultLabel = send.textContent;
+  availability.hidden = Boolean(endpoint);
+  send.disabled = !endpoint;
+
+  function validate(field) {
+    const error = document.querySelector('#' + field.id + '-erreur');
+    const valid = field.validity.valid && (!field.required || (field.type === 'checkbox' ? field.checked : field.value.trim()));
+    field.classList.toggle('is-invalid', !valid);
+    if (valid) field.removeAttribute('aria-invalid');
+    else field.setAttribute('aria-invalid', 'true');
+    if (error) {
+      error.hidden = valid;
+      error.textContent = valid ? '' : field.dataset.error || 'Vérifiez cette information.';
+    }
+    return Boolean(valid);
+  }
+
+  function validateContact() {
+    const hasContact = Boolean(email.value.trim() || telephone.value.trim());
+    const contactIsValid = (!email.value.trim() || email.validity.valid) &&
+      (!telephone.value.trim() || telephone.validity.valid);
+    const valid = hasContact && contactIsValid;
+    contactError.hidden = valid;
+    const emailInvalid = !valid && (!hasContact || Boolean(email.value.trim() && !email.validity.valid));
+    const telephoneInvalid = !valid && (!hasContact || Boolean(telephone.value.trim() && !telephone.validity.valid));
+    email.classList.toggle('is-invalid', emailInvalid);
+    telephone.classList.toggle('is-invalid', telephoneInvalid);
+    if (emailInvalid) email.setAttribute('aria-invalid', 'true');
+    else email.removeAttribute('aria-invalid');
+    if (telephoneInvalid) telephone.setAttribute('aria-invalid', 'true');
+    else telephone.removeAttribute('aria-invalid');
+    return valid;
+  }
+
+  form.addEventListener('input', (event) => {
+    if (event.target.hasAttribute('aria-invalid')) {
+      if (event.target === email || event.target === telephone) validateContact();
+      else validate(event.target);
+    }
+  });
+  form.addEventListener('change', (event) => {
+    if (event.target === service && event.target.hasAttribute('aria-invalid')) validate(service);
+  });
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (send.disabled || !endpoint) return;
+    feedback.textContent = '';
+
+    const invalid = fields.filter((field) => field !== email && field !== telephone && !validate(field));
+    const contactValid = validateContact();
+    if (invalid.length || !contactValid) {
+      feedback.textContent = 'Vérifiez les champs indiqués avant d’envoyer votre demande.';
+      (invalid[0] || email).focus();
+      return;
+    }
+
+    send.disabled = true;
+    form.setAttribute('aria-busy', 'true');
+    send.textContent = 'Envoi de la demande…';
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' },
+        signal: AbortSignal.timeout(15000),
+      });
+      if (!response.ok) throw new Error('Échec de l’envoi');
+      const result = await response.json();
+      if (result?.ok !== true) throw new Error('Réception non confirmée');
+
+      const receivedService = service.value;
+      form.reset();
+      feedback.textContent = 'PN Services a reçu votre demande de devis et vous répondra aux coordonnées indiquées.';
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: 'quote_request_received', service: receivedService });
+      window.dispatchEvent(new CustomEvent('quote_request_received', { detail: { service: receivedService } }));
+    } catch {
+      feedback.textContent = 'La demande n’a pas pu être confirmée. Vos informations sont conservées ; réessayez dans un instant.';
+    } finally {
+      form.removeAttribute('aria-busy');
+      send.textContent = defaultLabel;
+      send.disabled = false;
+    }
+  });
+}

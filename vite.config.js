@@ -22,7 +22,7 @@ export default defineConfig(({ mode }) => {
   const site = siteLocation(env.SITE_URL);
   const { origin, pathname } = site;
   const pageUrl = (route) => `${origin}${pathname}${route.replace(/^\/+/, '')}`;
-  const routes = ['/', '/contact/', '/mentions-legales/', '/confidentialite/'];
+  const routes = ['/', '/contact/'];
   const published = Boolean(origin);
   const robots = published ? `User-agent: *\nAllow: /\nSitemap: ${pageUrl('/sitemap.xml')}\n` : 'User-agent: *\nDisallow: /\n';
   const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n' +
@@ -45,7 +45,6 @@ export default defineConfig(({ mode }) => {
       rollupOptions: {
         input: Object.fromEntries([
           ['accueil', 'index.html'], ['contact', 'contact/index.html'],
-          ['mentions', 'mentions-legales/index.html'], ['confidentialite', 'confidentialite/index.html'],
         ].map(([name, file]) => [name, resolve(file)])),
       },
     },
@@ -58,11 +57,16 @@ export default defineConfig(({ mode }) => {
           const home = route === '/';
           const contact = route === '/contact/';
           const header = read('./src/header.html')
+            .replace('{{quoteHref}}', contact ? '#demande' : '/contact/')
             .replace('<!-- current-home -->', home ? 'aria-current="page"' : '')
             .replace('<!-- current-contact -->', contact ? 'aria-current="page"' : '');
           const indexable = published && routes.includes(route);
           return html.replace('<!-- header -->', () => header)
             .replace('<!-- footer -->', () => read('./src/footer.html'))
+            .replace('<!-- quote-contact -->', () => [
+              env.BUSINESS_EMAIL && `<a href="mailto:${escapeHtml(env.BUSINESS_EMAIL)}">Écrire à PN Services</a>`,
+              env.BUSINESS_PHONE && `<a href="tel:${env.BUSINESS_PHONE.replace(/[^+\d]/g, '')}">Appeler le ${escapeHtml(env.BUSINESS_PHONE)}</a>`,
+            ].filter(Boolean).join(' · '))
             .replace('<!-- business -->', () => info || '<p>Les coordonnées seront communiquées avant la mise en ligne du site.</p>')
             .replace('<!-- publisher -->', () => info || '<p>Les coordonnées de l’exploitant seront renseignées avant la publication du site.</p>')
             .replace('<!-- seo -->', () => indexable
