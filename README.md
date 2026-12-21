@@ -1,6 +1,6 @@
 # PN Services
 
-Site commercial pour les prestations directes de nettoyage de logement, de nettoyage avant état des lieux et de débarras.
+Site commercial pour les prestations directes de nettoyage ponctuel ou régulier, de nettoyage avant état des lieux et de débarras.
 
 ## Lancer le site
 

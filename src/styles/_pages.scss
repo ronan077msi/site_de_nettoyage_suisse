@@ -172,20 +172,24 @@
   .actions .action, .project-form .action { width: 100%; }
   .service-option { grid-template-columns: minmax(0, 1fr); gap: 0.35rem; }
 }
-@media (hover: hover) {
-  .service-option { transition: border-color var(--motion-quick) var(--ease-out), transform var(--motion-quick) var(--ease-out); }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .service-option { transition: transform var(--motion-quick) var(--ease-out); }
   .service-option:hover { border-color: var(--color-gold-hover); transform: translateY(-2px); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .hero-copy, .contact-intro { animation: arrive var(--motion-enter) var(--ease-out) both; }
   .hero-media { animation: arrive var(--motion-enter) var(--ease-out) 55ms both; }
-  .accordion-collapse.show .accordion-body {
-    animation: arrive var(--motion-quick) var(--ease-out) both;
+  .faq-entry[open] > p {
+    animation: faq-answer-in 160ms var(--ease-out);
   }
   .is-revealing:not(:focus-within) {
     animation: reveal-item var(--motion-enter) var(--ease-out) var(--reveal-delay, 0ms) backwards;
   }
+}
+@keyframes faq-answer-in {
+  from { opacity: .35; transform: translateY(-3px); }
+  to { opacity: 1; transform: none; }
 }
 @keyframes arrive {
   from { opacity: 0; transform: translateY(8px); }

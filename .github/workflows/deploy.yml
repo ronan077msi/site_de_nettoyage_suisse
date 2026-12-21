@@ -29,11 +29,8 @@ jobs:
           BUSINESS_NAME: PN Services
           BUSINESS_EMAIL: ${{ vars.BUSINESS_EMAIL }}
           BUSINESS_PHONE: ${{ vars.BUSINESS_PHONE }}
+          BUSINESS_WHATSAPP: ${{ vars.BUSINESS_WHATSAPP }}
           VITE_FORM_ENDPOINT: ${{ secrets.VITE_FORM_ENDPOINT }}
-      - name: Adapter les liens internes au chemin GitHub Pages
-        run: |
-          find dist -name '*.html' -exec sed -i -E \
-            's~href="/(contact/|#|")~href="/site_de_nettoyage_suisse/\1~g' {} +
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:

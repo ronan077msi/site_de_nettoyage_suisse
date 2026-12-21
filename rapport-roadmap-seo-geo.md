@@ -2,6 +2,10 @@
 
 [Ouvrir la checklist de suivi des modifications](SUIVI-SEO-ET-DEVIS.md)
 
+## Cibles retenues le 21 décembre 2026
+
+Le site s’adresse aux particuliers et aux professionnels. Employer « à domicile » pour les appartements et les maisons, et « dans vos locaux professionnels » pour les lieux de travail. Cette décision actualise les recommandations de titre des audits ci-dessous.
+
 ## Audit du 20 décembre 2026 — site public et refonte locale
 
 **Verdict.** En ligne, PN Services se présente encore comme un intermédiaire. L’accueil annonce la transmission de la demande à des professionnels et le titre principal de Contact promet une mise en relation. Les mentions légales attribuent le prix et les conditions à un autre professionnel. Dans la refonte locale, les trois prestations et la demande de devis sont bien portées par PN Services. Les deux noms géographiques exclus sont absents du HTML des quatre pages publiques du sitemap et des deux pages de la refonte. [Accueil public](https://ronan077msi.github.io/site_de_nettoyage_suisse/) · [Contact public](https://ronan077msi.github.io/site_de_nettoyage_suisse/contact/)

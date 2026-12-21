@@ -52,7 +52,7 @@ async function applyPagesLinkRewrite(directory) {
     } else if (entry.isFile() && entry.name.endsWith('.html')) {
       const html = await readFile(file, 'utf8');
       const rewritten = html.replace(
-        /href="\/(contact\/|#|")/g,
+        /href="\/(en\/|contact\/|#|")/g,
         `href="${sitePath}$1`,
       );
       await writeFile(file, rewritten, 'utf8');
@@ -194,8 +194,43 @@ try {
   const origin = 'http://127.0.0.1:4176';
   const expectNoEndpoint = process.argv.includes('--no-endpoint');
   await navigate(origin + sitePath);
-  assert.equal(await evaluate('document.querySelector("h1")?.textContent.trim()'), 'Un logement propre et prêt pour la suite');
+  assert.equal(await evaluate('document.querySelector("h1")?.textContent.trim()'), 'Nettoyage et débarras pour particuliers et professionnels');
   const quoteUrl = await evaluate('document.querySelector("#debarras a")?.href');
+  await send('Emulation.setDeviceMetricsOverride', { width: 320, height: 750, deviceScaleFactor: 1, mobile: true });
+  assert.ok(await evaluate(`(() => {
+    const link = document.querySelector('.language-switch [lang=en]');
+    const box = link.getBoundingClientRect();
+    return box.width >= 44 && box.right <= innerWidth &&
+      link.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2));
+  })()`));
+  await evaluate('document.querySelector(".language-switch [lang=en]").click()');
+  await waitFor('document.documentElement.classList.contains("language-arrival")', true);
+  await send('Emulation.clearDeviceMetricsOverride');
+  assert.equal(await evaluate('document.documentElement.lang'), 'en-CH');
+  await evaluate('document.querySelector("[data-theme=devis]").click()');
+  assert.equal(await evaluate('document.querySelector("#faq-count").textContent'), '2 questions shown');
+  await navigate(await evaluate('document.querySelector("#debarras a").href') + '#demande');
+  await waitFor('document.querySelector("#service")?.value', 'debarras');
+  assert.equal(await evaluate('document.querySelector("[type=submit]").textContent.trim()'), 'Send my quote request');
+  await navigate(await evaluate('document.querySelector(".language-switch [lang=fr]").href'));
+  assert.equal(await evaluate('location.href'), quoteUrl + '#demande');
+  assert.equal(await evaluate('document.documentElement.lang'), 'fr-CH');
+  await navigate(origin + sitePath);
+  await waitFor('document.querySelector(".cookie-panel")?.hidden', false);
+  await evaluate('document.querySelector("[data-theme=debarras]").click()');
+  assert.equal(await evaluate('document.querySelectorAll(".faq-entry:not([hidden])").length'), 1);
+  await evaluate('document.querySelector(".faq-entry:not([hidden]) summary").click()');
+  assert.equal(await evaluate('document.querySelector(".faq-entry:not([hidden])").open'), true);
+  assert.equal(await evaluate('document.cookie.includes("pn_faq_theme=")'), false);
+  await evaluate('document.querySelector("[data-choice=allow]").click()');
+  await navigate(origin + sitePath);
+  await waitFor('document.querySelector("[data-theme=debarras]").getAttribute("aria-pressed")', 'true');
+  await navigate(quoteUrl);
+  await evaluate('document.querySelector(".cookie-settings").click(); document.querySelector("[data-choice=deny]").click()');
+  assert.equal(await evaluate('document.cookie.includes("pn_faq_theme=")'), false);
+  await navigate(origin + sitePath);
+  await waitFor('document.querySelector(".cookie-panel").hidden', true);
+  assert.equal(await evaluate('document.querySelector("[data-theme=tout]").getAttribute("aria-pressed")'), 'true');
   const generalLinks = await evaluate(`[...document.querySelectorAll('a')].filter(a => a.textContent.trim() === 'Demander un devis' && !a.closest('.service-option')).map(a => a.href)`);
   assert.deepEqual(generalLinks, Array(5).fill(origin + sitePath + 'contact/'));
   await navigate(generalLinks[0]);

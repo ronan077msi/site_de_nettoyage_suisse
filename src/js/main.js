@@ -1,7 +1,39 @@
-import Collapse from 'bootstrap/js/dist/collapse';
+import './preferences.js';
 import '../styles/main.scss';
 
 document.documentElement.classList.add('js');
+
+function syncLanguageLinks() {
+  for (const link of document.querySelectorAll('.language-switch a')) {
+    link.search = location.search;
+    link.hash = location.hash;
+  }
+}
+syncLanguageLinks();
+const alternateLanguage = document.querySelector('.language-switch a');
+if (alternateLanguage && document.referrer) {
+  const previous = new URL(document.referrer);
+  if (previous.origin === location.origin && previous.pathname === alternateLanguage.pathname) {
+    document.documentElement.classList.add('language-arrival');
+  }
+}
+window.addEventListener('hashchange', syncLanguageLinks);
+
+const quickContact = document.querySelector('.quick-contact');
+if (quickContact) {
+  document.addEventListener('click', event => {
+    if (!quickContact.contains(event.target)) quickContact.open = false;
+  });
+  quickContact.addEventListener('focusout', event => {
+    if (!quickContact.contains(event.relatedTarget)) quickContact.open = false;
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && quickContact.open) {
+      quickContact.open = false;
+      quickContact.querySelector('summary').focus();
+    }
+  });
+}
 
 const openDisclosureFromHash = () => {
   const target = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;

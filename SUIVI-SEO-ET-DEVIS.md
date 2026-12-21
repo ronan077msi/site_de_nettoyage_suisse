@@ -12,7 +12,7 @@ Cocher une tâche après son contrôle et ajouter sur la même ligne la date, la
 
 ## Priorité 2 — Aider le visiteur à choisir et à demander un devis
 
-- [ ] **Nommer l’offre dès le premier écran.** Employer « Nettoyage de logement, fin de bail et débarras » comme titre principal. Vérifier sa lisibilité sur téléphone avec le bouton « Demander un devis ».
+- [ ] **Nommer l’offre dès le premier écran.** Le titre local est « Nettoyage et débarras pour particuliers et professionnels ». Vérifier sa lisibilité sur téléphone avec le bouton « Demander un devis ».
 - [x] **Corriger les deux boutons généraux.** *(20 décembre 2026, refonte locale vérifiée dans Chrome.)* Le premier écran et le bandeau final proposent les trois prestations, mais leurs boutons « Demander un devis » ouvrent actuellement le formulaire avec le nettoyage présélectionné. Leur donner la même destination neutre que les liens de l’en-tête, de la FAQ et du pied de page. Vérifier que les cinq entrées générales ouvrent le sélecteur sur « Choisissez un service ».
 - [ ] **Préserver le choix sur les trois fiches de prestation.** Les liens de nettoyage, fin de bail et débarras transmettent déjà le service correspondant. Cliquer sur chacun depuis un téléphone et vérifier la valeur affichée à l’arrivée. Garder « Voir nos services » comme action secondaire sur l’accueil.
 - [x] **Éviter le retour en haut de Contact.** *(20 décembre 2026, refonte locale vérifiée dans Chrome.)* Sur cette page, le bouton « Demander un devis » de l’en-tête renvoie vers la page déjà ouverte. Le faire pointer vers le formulaire et vérifier que les champs déjà saisis sont conservés.

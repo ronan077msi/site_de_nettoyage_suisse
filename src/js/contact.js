@@ -1,3 +1,5 @@
+import { localise } from './language.js';
+
 const form = document.querySelector('#project-form');
 
 if (form) {
@@ -18,8 +20,8 @@ if (form) {
   const description = form.elements.namedItem('description');
   if (requestedFrequency && description) {
     description.value = requestedFrequency === 'regulier'
-      ? 'Je souhaite un entretien régulier.'
-      : 'Je souhaite un nettoyage ponctuel.';
+      ? localise('Je souhaite un entretien régulier.', 'I would like regular cleaning.')
+      : localise('Je souhaite un nettoyage ponctuel.', 'I would like a one-off clean.');
   }
 
   let endpoint;
@@ -44,7 +46,7 @@ if (form) {
     else field.setAttribute('aria-invalid', 'true');
     if (error) {
       error.hidden = valid;
-      error.textContent = valid ? '' : field.dataset.error || 'Vérifiez cette information.';
+      error.textContent = valid ? '' : field.dataset.error || localise('Vérifiez cette information.', 'Please check this information.');
     }
     return Boolean(valid);
   }
@@ -84,14 +86,14 @@ if (form) {
     const invalid = fields.filter((field) => field !== email && field !== telephone && !validate(field));
     const contactValid = validateContact();
     if (invalid.length || !contactValid) {
-      feedback.textContent = 'Vérifiez les champs indiqués avant d’envoyer votre demande.';
+      feedback.textContent = localise('Vérifiez les champs indiqués avant d’envoyer votre demande.', 'Check the highlighted fields before sending your request.');
       (invalid[0] || email).focus();
       return;
     }
 
     send.disabled = true;
     form.setAttribute('aria-busy', 'true');
-    send.textContent = 'Envoi de la demande…';
+    send.textContent = localise('Envoi de la demande…', 'Sending your request…');
     try {
       const response = await fetch(endpoint, {
         method: 'POST',
@@ -105,12 +107,12 @@ if (form) {
 
       const receivedService = service.value;
       form.reset();
-      feedback.textContent = 'PN Services a reçu votre demande de devis et vous répondra aux coordonnées indiquées.';
+      feedback.textContent = localise('PN Services a reçu votre demande de devis et vous répondra aux coordonnées indiquées.', 'PN Services has received your quote request and will reply using the contact details you provided.');
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({ event: 'quote_request_received', service: receivedService });
       window.dispatchEvent(new CustomEvent('quote_request_received', { detail: { service: receivedService } }));
     } catch {
-      feedback.textContent = 'La demande n’a pas pu être confirmée. Vos informations sont conservées ; réessayez dans un instant.';
+      feedback.textContent = localise('La demande n’a pas pu être confirmée. Vos informations sont conservées ; réessayez dans un instant.', 'We could not confirm receipt. Your entries are still in the form. Please try again shortly.');
     } finally {
       form.removeAttribute('aria-busy');
       send.textContent = defaultLabel;

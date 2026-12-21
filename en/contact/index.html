@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-CH">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0F1E36">
+  <meta name="description" content="Request a quote from PN Services for cleaning, end-of-tenancy cleaning or property clearance.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_CH">
+  <meta property="og:site_name" content="PN Services">
+  <meta property="og:title" content="Request a cleaning or clearance quote | PN Services">
+  <meta property="og:description" content="Describe the work you need and hear back from PN Services about your quote.">
+  <!-- seo -->
+  <title>Request a cleaning or clearance quote | PN Services</title>
+  <script type="module" src="/src/js/main.js"></script>
+  <script type="module" src="/src/js/contact.js"></script>
+</head>
+<body>
+<!-- header -->
+<main id="contenu" tabindex="-1">
+  <section class="contact-hero">
+    <div class="shell contact-intro">
+      <div class="contact-copy"><p class="eyebrow">PN Services quotes</p><h1>Tell us about the work</h1><p>Choose a service and share the details. PN Services will reply using the contact details you provide.</p></div>
+      <figure class="contact-hero-media"><img src="/img_Votre%20service%20de%20nettoyage.jpeg" width="1344" height="756" alt="Cleaning a piece of furniture" fetchpriority="high"></figure>
+    </div>
+  </section>
+  <section class="section section--paper contact-section">
+    <div class="shell contact-layout">
+      <form class="project-form" id="project-form" method="post" novalidate aria-describedby="form-availability">
+        <h2 id="demande" tabindex="-1">Request my quote</h2>
+        <p id="form-availability" class="availability" role="status">The quote form is currently unavailable.</p>
+        <p>Fields marked * are required. One contact method is enough.</p>
+        <fieldset><legend>Your service</legend><div class="row g-3">
+          <div class="col-12"><label class="form-label" for="service">Service required *</label><select name="service" id="service" class="form-select" required aria-describedby="service-erreur" data-error="Choose the service you need."><option value="">Choose a service</option><option value="nettoyage">One-off or regular cleaning</option><option value="etat-des-lieux">End-of-tenancy cleaning</option><option value="debarras">Property clearance</option></select><p class="field-error" id="service-erreur" hidden></p></div>
+          <div class="col-12"><label class="form-label" for="date-souhaitee">Preferred date <span class="optional-label">(optional)</span></label><input class="form-control" id="date-souhaitee" name="date_souhaitee" type="date" autocomplete="off"></div>
+          <div class="col-12"><label class="form-label" for="description">Additional details <span class="optional-label">(optional)</span></label><textarea class="form-control" name="description" id="description" rows="4" maxlength="2000" placeholder="For example, regular cleaning for an 80 m² office or items to clear from a cellar."></textarea></div>
+        </div></fieldset>
+        <fieldset><legend>Your contact details</legend><div class="row g-3">
+          <div class="col-12"><label class="form-label" for="nom">Name *</label><input class="form-control" id="nom" name="nom" type="text" autocomplete="name" required maxlength="100" aria-describedby="nom-erreur" data-error="Enter your name."><p class="field-error" id="nom-erreur" hidden></p></div>
+          <div class="col-md-6"><label class="form-label" for="email">Email</label><input class="form-control" id="email" name="email" type="email" autocomplete="email" maxlength="254" aria-describedby="email-erreur contact-erreur"><p class="field-error" id="email-erreur" hidden></p></div>
+          <div class="col-md-6"><label class="form-label" for="telephone">Phone</label><input class="form-control" id="telephone" name="telephone" type="tel" autocomplete="tel" inputmode="tel" maxlength="31" pattern="\+?[0-9][0-9 .()\-]{5,29}" aria-describedby="telephone-erreur contact-erreur"><p class="field-error" id="telephone-erreur" hidden></p></div>
+          <div class="col-12"><p class="field-error" id="contact-erreur" hidden>Enter a valid email address or phone number.</p></div>
+        </div></fieldset>
+        <div class="form-check consent"><input class="form-check-input" type="checkbox" id="consentement" name="consentement" value="oui" required aria-describedby="consentement-erreur" data-error="Please agree to the use of your contact details so we can respond."><label class="form-check-label" for="consentement">I agree that PN Services may use my contact details to respond to this request in accordance with the <a href="#confidentialite">privacy policy</a>. *</label><p class="field-error" id="consentement-erreur" hidden></p></div>
+        <p class="privacy-note">We use your information to handle your quote request.</p>
+        <button class="action action--primary" type="submit" disabled>Send my quote request</button>
+        <div class="quote-contact"><!-- quote-contact --></div>
+        <p class="form-feedback" id="form-feedback" role="status" aria-live="polite" aria-atomic="true"></p>
+        <noscript><p>Enable JavaScript to use the quote form.</p></noscript>
+      </form>
+      <aside class="contact-side" aria-labelledby="etapes-devis">
+        <h2 id="etapes-devis">Your quote in 3 steps</h2>
+        <ol class="quote-steps"><li>Choose a service.</li><li>Describe the details that affect your quote.</li><li>PN Services will reply using the contact details you provide.</li></ol>
+        <p>We agree the price and scope of the work with you before confirmation.</p>
+      </aside>
+    </div>
+  </section>
+  <section class="section section--paper" aria-labelledby="informations-legales">
+    <div class="shell legal legal-disclosures">
+      <h2 id="informations-legales">Legal information</h2>
+      <details id="mentions-legales">
+        <summary>Legal notice</summary>
+        <div class="legal-disclosure-content">
+          <h3>Website operator</h3><!-- publisher -->
+          <h3>Services offered</h3><p>PN Services offers one-off and regular cleaning, end-of-tenancy cleaning and property clearance.</p>
+          <h3>Photography</h3><p>The photographs illustrate our services. They are not testimonials or photographs of completed PN Services jobs.</p>
+        </div>
+      </details>
+      <details id="confidentialite">
+        <summary>Privacy policy</summary>
+        <div class="legal-disclosure-content">
+          <h3>Preference cookies</h3><p>We store your cookie choice for 180 days. With your permission, the site also remembers your last FAQ topic. To remove this preference, select “Manage cookies” at the bottom of the page and choose “Decline”.</p>
+          <h3>Data controller</h3><p>PN Services processes your data. The operator’s contact details are listed in the legal notice above.</p>
+          <h3>Data and purposes</h3><p>We use the information you enter in the form to review your quote request, contact you and prepare the service you requested.</p>
+          <h3>Recipients</h3><p>PN Services processes your data. Technical service providers may also process it when necessary to operate the site or handle your request. The tools used, retention periods and applicable rights are to be specified before publication.</p>
+          <h3>Your enquiries</h3><p>For questions about the processing of your data, use the operator’s contact details in the legal notice.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+</main>
+<!-- footer -->
+</body>
+</html>

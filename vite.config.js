@@ -22,7 +22,8 @@ export default defineConfig(({ mode }) => {
   const site = siteLocation(env.SITE_URL);
   const { origin, pathname } = site;
   const pageUrl = (route) => `${origin}${pathname}${route.replace(/^\/+/, '')}`;
-  const routes = ['/', '/contact/'];
+  const routes = ['/', '/contact/', '/en/', '/en/contact/'];
+  let base = '/';
   const published = Boolean(origin);
   const robots = published ? `User-agent: *\nAllow: /\nSitemap: ${pageUrl('/sitemap.xml')}\n` : 'User-agent: *\nDisallow: /\n';
   const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n' +
@@ -36,6 +37,16 @@ export default defineConfig(({ mode }) => {
     env.BUSINESS_PHONE && `<p><a href="tel:${env.BUSINESS_PHONE.replace(/[^+\d]/g, '')}">${escapeHtml(env.BUSINESS_PHONE)}</a></p>`,
   ].filter(Boolean).join('');
 
+  const whatsapp = (env.BUSINESS_WHATSAPP || '').replace(/[\s()-]/g, '').replace(/^(\+|00)/, '');
+  const contactLinks = (english) => [
+    [english ? 'Email' : 'E-mail', env.BUSINESS_EMAIL && 'mailto:' + env.BUSINESS_EMAIL.trim()],
+    ['WhatsApp', /^[1-9]\d{6,14}$/.test(whatsapp) && 'https://wa.me/' + whatsapp],
+    [english ? 'Phone' : 'Téléphone', env.BUSINESS_PHONE && 'tel:' + env.BUSINESS_PHONE.replace(/[^+\d]/g, '')],
+  ].map(([label, url]) => url
+    ? `<a href="${escapeHtml(url)}">${label}</a>`
+    : `<span>${label} <small>${english ? 'Coming soon' : 'À venir'}</small></span>`
+  ).join('');
+
   return {
     css: { preprocessorOptions: { scss: {
       quietDeps: true,
@@ -45,32 +56,42 @@ export default defineConfig(({ mode }) => {
       rollupOptions: {
         input: Object.fromEntries([
           ['accueil', 'index.html'], ['contact', 'contact/index.html'],
+          ['home-en', 'en/index.html'], ['contact-en', 'en/contact/index.html'],
         ].map(([name, file]) => [name, resolve(file)])),
       },
     },
     plugins: [{
       name: 'pn-services-html',
+      configResolved(config) { base = config.base; },
       transformIndexHtml: {
         order: 'pre',
         handler(html, context) {
           const route = context.path.replace(/index\.html$/, '');
-          const home = route === '/';
-          const contact = route === '/contact/';
-          const header = read('./src/header.html')
-            .replace('{{quoteHref}}', contact ? '#demande' : '/contact/')
-            .replace('<!-- current-home -->', home ? 'aria-current="page"' : '')
+          const english = html.includes('<html lang="en-CH">');
+          const contact = route.endsWith('/contact/');
+          const frPath = contact ? '/contact/' : '/';
+          const enPath = '/en' + frPath;
+          const suffix = english ? '.en.html' : '.html';
+          const switchLabel = english ? 'Passer en français' : 'Switch to English';
+          const switcher = `<div class="language-switch"><a lang="${english ? 'fr' : 'en'}" hreflang="${english ? 'fr-CH' : 'en-CH'}" href="${english ? frPath : enPath}" aria-label="${switchLabel}" title="${switchLabel}">${english ? 'FR' : 'EN'}</a></div>`;
+          const header = read('./src/header' + suffix)
+            .replace('<!-- language-switch -->', switcher)
+            .replace('{{quoteHref}}', contact ? '#demande' : english ? '/en/contact/' : '/contact/')
+            .replace('<!-- current-home -->', !contact ? 'aria-current="page"' : '')
             .replace('<!-- current-contact -->', contact ? 'aria-current="page"' : '');
           const indexable = published && routes.includes(route);
           return html.replace('<!-- header -->', () => header)
-            .replace('<!-- footer -->', () => read('./src/footer.html'))
+            .replace('<!-- footer -->', () => read('./src/footer' + suffix))
+            .replace('<!-- quick-contact-links -->', () => contactLinks(english))
             .replace('<!-- quote-contact -->', () => [
-              env.BUSINESS_EMAIL && `<a href="mailto:${escapeHtml(env.BUSINESS_EMAIL)}">Écrire à PN Services</a>`,
-              env.BUSINESS_PHONE && `<a href="tel:${env.BUSINESS_PHONE.replace(/[^+\d]/g, '')}">Appeler le ${escapeHtml(env.BUSINESS_PHONE)}</a>`,
+              env.BUSINESS_EMAIL && `<a href="mailto:${escapeHtml(env.BUSINESS_EMAIL)}">${english ? 'Email PN Services' : 'Écrire à PN Services'}</a>`,
+              env.BUSINESS_PHONE && `<a href="tel:${env.BUSINESS_PHONE.replace(/[^+\d]/g, '')}">${english ? 'Call' : 'Appeler le'} ${escapeHtml(env.BUSINESS_PHONE)}</a>`,
             ].filter(Boolean).join(' · '))
             .replace('<!-- business -->', () => info || '<p>Les coordonnées seront communiquées avant la mise en ligne du site.</p>')
-            .replace('<!-- publisher -->', () => info || '<p>Les coordonnées de l’exploitant seront renseignées avant la publication du site.</p>')
+            .replace('<!-- publisher -->', () => info || (english ? '<p>The operator’s contact details will be added before publication.</p>' : '<p>Les coordonnées de l’exploitant seront renseignées avant la publication du site.</p>'))
+            .replace(/href="\/(?=[#"?]|contact\/|en\/)/g, () => 'href="' + base)
             .replace('<!-- seo -->', () => indexable
-              ? `<link rel="canonical" href="${escapeHtml(pageUrl(route))}"><meta property="og:url" content="${escapeHtml(pageUrl(route))}">`
+              ? `<link rel="canonical" href="${escapeHtml(pageUrl(route))}"><meta property="og:url" content="${escapeHtml(pageUrl(route))}"><link rel="alternate" hreflang="fr-CH" href="${escapeHtml(pageUrl(frPath))}"><link rel="alternate" hreflang="en-CH" href="${escapeHtml(pageUrl(enPath))}">`
               : '<meta name="robots" content="noindex,follow">');
         },
       },
