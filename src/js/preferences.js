@@ -22,7 +22,9 @@ function showTheme(theme) {
     if (!entry.hidden) count++;
   }
   for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.theme === theme));
-  document.querySelector('#faq-count').textContent = count + (count === 1 ? localise(' question affichée', ' question shown') : localise(' questions affichées', ' questions shown'));
+  document.querySelector('#faq-count').textContent = count + (count === 1
+    ? localise(' question affichée', ' question shown', ' Frage angezeigt')
+    : localise(' questions affichées', ' questions shown', ' Fragen angezeigt'));
 }
 
 if (filters) {
@@ -42,7 +44,11 @@ if (panel && settings) {
   panel.hidden = ['allow', 'deny'].includes(readCookie(consentKey));
   settings.addEventListener('click', () => {
     const choice = readCookie(consentKey);
-    panel.querySelector('.cookie-current').textContent = choice === 'allow' ? localise('Mémorisation activée.', 'Your FAQ topic is saved.') : choice === 'deny' ? localise('Mémorisation désactivée.', 'Your FAQ topic is not saved.') : '';
+    panel.querySelector('.cookie-current').textContent = choice === 'allow'
+      ? localise('Mémorisation activée.', 'Your FAQ topic is saved.', 'Ihr FAQ-Thema wird gespeichert.')
+      : choice === 'deny'
+        ? localise('Mémorisation désactivée.', 'Your FAQ topic is not saved.', 'Ihr FAQ-Thema wird nicht gespeichert.')
+        : '';
     panel.hidden = false;
     panel.querySelector('h2').focus();
   });

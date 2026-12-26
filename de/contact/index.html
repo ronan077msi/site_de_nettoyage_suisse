@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0F1E36">
+  <meta name="description" content="Fragen Sie bei PN Services eine Offerte für Reinigung, Reinigung vor der Wohnungsübergabe oder Räumungen an.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_CH">
+  <meta property="og:site_name" content="PN Services">
+  <meta property="og:title" content="Offerte für Reinigung oder Räumung anfragen | PN Services">
+  <meta property="og:description" content="Beschreiben Sie Ihren Bedarf. PN Services meldet sich mit weiteren Angaben zu Ihrer Offertanfrage bei Ihnen.">
+  <!-- seo -->
+  <title>Offerte für Reinigung oder Räumung anfragen | PN Services</title>
+  <script type="module" src="/src/js/main.js"></script>
+  <script type="module" src="/src/js/contact.js"></script>
+</head>
+<body>
+<!-- header -->
+<main id="contenu" tabindex="-1">
+  <section class="contact-hero">
+    <div class="shell contact-intro">
+      <div class="contact-copy"><p class="eyebrow">Offerten von PN Services</p><h1>Beschreiben Sie Ihren Auftrag</h1><p>Wählen Sie eine Dienstleistung und teilen Sie uns die nötigen Angaben mit. PN Services antwortet über die von Ihnen angegebenen Kontaktdaten.</p></div>
+      <figure class="contact-hero-media"><img src="/image_heros_contact.jpg" width="1344" height="756" alt="Ein Teammitglied arbeitet an einem Schreibtisch mit einem Laptop" fetchpriority="high"></figure>
+    </div>
+  </section>
+  <section class="section section--paper contact-section">
+    <div class="shell contact-layout">
+      <form class="project-form" id="project-form" method="post" novalidate aria-describedby="form-availability">
+        <h2 id="demande" tabindex="-1">Meine Offerte anfragen</h2>
+        <p id="form-availability" class="availability" role="status">Das Offertformular ist derzeit nicht verfügbar.</p>
+        <p>Mit * markierte Felder sind Pflichtfelder. Eine Kontaktmöglichkeit genügt.</p>
+        <fieldset><legend>Ihre gewünschte Dienstleistung</legend><div class="row g-3">
+          <div class="col-12"><label class="form-label" for="service">Dienstleistung *</label><select name="service" id="service" class="form-select" required aria-describedby="service-erreur" data-error="Bitte wählen Sie eine Dienstleistung."><option value="">Dienstleistung wählen</option><option value="nettoyage">Einmalige oder regelmässige Reinigung</option><option value="etat-des-lieux">Reinigung vor der Wohnungsübergabe</option><option value="debarras">Räumung</option></select><p class="field-error" id="service-erreur" hidden></p></div>
+          <div class="col-12"><label class="form-label" for="date-souhaitee">Wunschtermin <span class="optional-label">(freiwillig)</span></label><input class="form-control" id="date-souhaitee" name="date_souhaitee" type="date" autocomplete="off"></div>
+          <div class="col-12"><label class="form-label" for="description">Weitere Angaben <span class="optional-label">(freiwillig)</span></label><textarea class="form-control" name="description" id="description" rows="4" maxlength="2000" placeholder="Zum Beispiel die regelmässige Reinigung eines Büros mit 80 m² oder Gegenstände für eine Räumung."></textarea></div>
+        </div></fieldset>
+        <fieldset><legend>Ihre Kontaktdaten</legend><div class="row g-3">
+          <div class="col-12"><label class="form-label" for="nom">Name *</label><input class="form-control" id="nom" name="nom" type="text" autocomplete="name" required maxlength="100" aria-describedby="nom-erreur" data-error="Bitte geben Sie Ihren Namen an."><p class="field-error" id="nom-erreur" hidden></p></div>
+          <div class="col-md-6"><label class="form-label" for="email">E-Mail</label><input class="form-control" id="email" name="email" type="email" autocomplete="email" maxlength="254" aria-describedby="email-erreur contact-erreur"><p class="field-error" id="email-erreur" hidden></p></div>
+          <div class="col-md-6"><label class="form-label" for="telephone">Telefon</label><input class="form-control" id="telephone" name="telephone" type="tel" autocomplete="tel" inputmode="tel" maxlength="31" pattern="\+?[0-9][0-9 .()\-]{5,29}" aria-describedby="telephone-erreur contact-erreur"><p class="field-error" id="telephone-erreur" hidden></p></div>
+          <div class="col-12"><p class="field-error" id="contact-erreur" hidden>Geben Sie eine gültige E-Mail-Adresse oder Telefonnummer an.</p></div>
+        </div></fieldset>
+        <div class="form-check consent"><input class="form-check-input" type="checkbox" id="consentement" name="consentement" value="oui" required aria-describedby="consentement-erreur" data-error="Bitte stimmen Sie der Verwendung Ihrer Kontaktdaten für die Beantwortung dieser Anfrage zu."><label class="form-check-label" for="consentement">Ich bin einverstanden, dass PN Services meine Kontaktdaten zur Beantwortung dieser Anfrage gemäss der <a href="#confidentialite">Datenschutzerklärung</a> verwendet. *</label><p class="field-error" id="consentement-erreur" hidden></p></div>
+        <p class="privacy-note">Wir verwenden Ihre Angaben zur Bearbeitung Ihrer Offertanfrage.</p>
+        <button class="action action--primary" type="submit" disabled>Offertanfrage senden</button>
+        <div class="quote-contact"><!-- quote-contact --></div>
+        <p class="form-feedback" id="form-feedback" role="status" aria-live="polite" aria-atomic="true"></p>
+        <noscript><p>Aktivieren Sie JavaScript, um das Offertformular zu verwenden.</p></noscript>
+      </form>
+      <aside class="contact-side" aria-labelledby="etapes-devis">
+        <h2 id="etapes-devis">Ihre Offerte in drei Schritten</h2>
+        <ol class="quote-steps"><li>Wählen Sie eine Dienstleistung.</li><li>Beschreiben Sie die Angaben, die für Ihre Offerte wichtig sind.</li><li>PN Services antwortet über die von Ihnen angegebenen Kontaktdaten.</li></ol>
+        <p>Umfang und Preis der Arbeiten vereinbaren wir vor der Bestätigung mit Ihnen.</p>
+      </aside>
+    </div>
+  </section>
+  <section class="section section--paper" aria-labelledby="informations-legales">
+    <div class="shell legal legal-disclosures">
+      <h2 id="informations-legales">Rechtliche Informationen</h2>
+      <details id="mentions-legales">
+        <summary>Impressum</summary>
+        <div class="legal-disclosure-content">
+          <h3>Betreiber der Website</h3><!-- publisher -->
+          <h3>Angebotene Dienstleistungen</h3><p>PN Services bietet einmalige und regelmässige Reinigungen, Reinigungen vor der Wohnungsübergabe und Räumungen an.</p>
+          <h3>Fotografien</h3><p>Die Fotografien veranschaulichen unsere Dienstleistungen. Sie sind weder Kundenstimmen noch Aufnahmen von abgeschlossenen Aufträgen von PN Services.</p>
+        </div>
+      </details>
+      <details id="confidentialite">
+        <summary>Datenschutzerklärung</summary>
+        <div class="legal-disclosure-content">
+          <h3>Cookies für Einstellungen</h3><p>Wir speichern Ihre Cookie-Auswahl während 180 Tagen. Mit Ihrer Zustimmung merkt sich die Website auch Ihr zuletzt angezeigtes FAQ-Thema. Um diese Einstellung zu entfernen, wählen Sie unten auf der Seite „Cookie-Einstellungen“ und danach „Ablehnen“.</p>
+          <h3>Verantwortliche Stelle</h3><p>PN Services verarbeitet Ihre Daten. Die Kontaktdaten des Betreibers finden Sie im obigen Impressum.</p>
+          <h3>Daten und Zwecke</h3><p>Wir verwenden Ihre Angaben aus dem Formular, um Ihre Offertanfrage zu prüfen, Sie zu kontaktieren und die gewünschte Dienstleistung vorzubereiten.</p>
+          <h3>Empfänger</h3><p>PN Services verarbeitet Ihre Daten. Technische Dienstleister können sie ebenfalls bearbeiten, wenn dies für den Betrieb der Website oder die Bearbeitung Ihrer Anfrage erforderlich ist. Die verwendeten Werkzeuge, Aufbewahrungsfristen und anwendbaren Rechte werden vor der Veröffentlichung ergänzt.</p>
+          <h3>Ihre Fragen</h3><p>Bei Fragen zur Verarbeitung Ihrer Daten wenden Sie sich bitte an die im Impressum aufgeführte Betreiberin oder den Betreiber.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+</main>
+<!-- footer -->
+</body>
+</html>

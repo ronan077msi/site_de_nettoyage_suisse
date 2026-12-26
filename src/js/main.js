@@ -10,10 +10,11 @@ function syncLanguageLinks() {
   }
 }
 syncLanguageLinks();
-const alternateLanguage = document.querySelector('.language-switch a');
-if (alternateLanguage && document.referrer) {
+const languageLinks = [...document.querySelectorAll('.language-switch a')];
+if (languageLinks.length && document.referrer) {
   const previous = new URL(document.referrer);
-  if (previous.origin === location.origin && previous.pathname === alternateLanguage.pathname) {
+  if (previous.origin === location.origin && previous.pathname !== location.pathname &&
+      languageLinks.some(link => link.pathname === previous.pathname)) {
     document.documentElement.classList.add('language-arrival');
   }
 }

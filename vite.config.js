@@ -22,7 +22,7 @@ export default defineConfig(({ mode }) => {
   const site = siteLocation(env.SITE_URL);
   const { origin, pathname } = site;
   const pageUrl = (route) => `${origin}${pathname}${route.replace(/^\/+/, '')}`;
-  const routes = ['/', '/contact/', '/en/', '/en/contact/'];
+  const routes = ['/', '/contact/', '/en/', '/en/contact/', '/de/', '/de/contact/'];
   let base = '/';
   const published = Boolean(origin);
   const robots = published ? `User-agent: *\nAllow: /\nSitemap: ${pageUrl('/sitemap.xml')}\n` : 'User-agent: *\nDisallow: /\n';
@@ -38,14 +38,21 @@ export default defineConfig(({ mode }) => {
   ].filter(Boolean).join('');
 
   const whatsapp = (env.BUSINESS_WHATSAPP || '').replace(/[\s()-]/g, '').replace(/^(\+|00)/, '');
-  const contactLinks = (english) => [
-    [english ? 'Email' : 'E-mail', env.BUSINESS_EMAIL && 'mailto:' + env.BUSINESS_EMAIL.trim()],
-    ['WhatsApp', /^[1-9]\d{6,14}$/.test(whatsapp) && 'https://wa.me/' + whatsapp],
-    [english ? 'Phone' : 'Téléphone', env.BUSINESS_PHONE && 'tel:' + env.BUSINESS_PHONE.replace(/[^+\d]/g, '')],
-  ].map(([label, url]) => url
-    ? `<a href="${escapeHtml(url)}">${label}</a>`
-    : `<span>${label} <small>${english ? 'Coming soon' : 'À venir'}</small></span>`
-  ).join('');
+  const contactLinks = (language) => {
+    const labels = {
+      fr: { email: 'E-mail', phone: 'Téléphone', comingSoon: 'À venir' },
+      en: { email: 'Email', phone: 'Phone', comingSoon: 'Coming soon' },
+      de: { email: 'E-Mail', phone: 'Telefon', comingSoon: 'Demnächst' },
+    }[language];
+    return [
+      [labels.email, env.BUSINESS_EMAIL && 'mailto:' + env.BUSINESS_EMAIL.trim()],
+      ['WhatsApp', /^[1-9]\d{6,14}$/.test(whatsapp) && 'https://wa.me/' + whatsapp],
+      [labels.phone, env.BUSINESS_PHONE && 'tel:' + env.BUSINESS_PHONE.replace(/[^+\d]/g, '')],
+    ].map(([label, url]) => url
+      ? `<a href="${escapeHtml(url)}">${label}</a>`
+      : `<span>${label} <small>${labels.comingSoon}</small></span>`
+    ).join('');
+  };
 
   return {
     css: { preprocessorOptions: { scss: {
@@ -57,6 +64,7 @@ export default defineConfig(({ mode }) => {
         input: Object.fromEntries([
           ['accueil', 'index.html'], ['contact', 'contact/index.html'],
           ['home-en', 'en/index.html'], ['contact-en', 'en/contact/index.html'],
+          ['home-de', 'de/index.html'], ['contact-de', 'de/contact/index.html'],
         ].map(([name, file]) => [name, resolve(file)])),
       },
     },
@@ -67,31 +75,58 @@ export default defineConfig(({ mode }) => {
         order: 'pre',
         handler(html, context) {
           const route = context.path.replace(/index\.html$/, '');
-          const english = html.includes('<html lang="en-CH">');
+          const language = html.includes('<html lang="de-CH">') ? 'de'
+            : html.includes('<html lang="en-CH">') ? 'en' : 'fr';
+          const english = language === 'en';
           const contact = route.endsWith('/contact/');
           const frPath = contact ? '/contact/' : '/';
           const enPath = '/en' + frPath;
-          const suffix = english ? '.en.html' : '.html';
-          const switchLabel = english ? 'Passer en français' : 'Switch to English';
-          const switcher = `<div class="language-switch"><a lang="${english ? 'fr' : 'en'}" hreflang="${english ? 'fr-CH' : 'en-CH'}" href="${english ? frPath : enPath}" aria-label="${switchLabel}" title="${switchLabel}">${english ? 'FR' : 'EN'}</a></div>`;
+          const dePath = '/de' + frPath;
+          const paths = { fr: frPath, en: enPath, de: dePath };
+          const routesByLanguage = {
+            fr: { home: '/', contact: '/contact/' },
+            en: { home: '/en/', contact: '/en/contact/' },
+            de: { home: '/de/', contact: '/de/contact/' },
+          };
+          const labels = {
+            fr: { language: 'Français', switch: 'Choisir la langue' },
+            en: { language: 'English', switch: 'Choose language' },
+            de: { language: 'Deutsch', switch: 'Sprache wählen' },
+          };
+          const suffix = language === 'de' ? '.de.html' : english ? '.en.html' : '.html';
+          const languageCodes = { fr: 'FR', en: 'EN', de: 'DE' };
+          const switcher = `<nav class="language-switch" aria-label="${labels[language].switch}"><details><summary lang="${language}-CH" title="${labels[language].language}">${languageCodes[language]}</summary><div class="language-options">${[
+            ['fr', 'fr-CH'], ['en', 'en-CH'], ['de', 'de-CH'],
+          ].map(([code, locale]) => `<a lang="${locale}" hreflang="${locale}" href="${paths[code]}" aria-label="${labels[code].language}" title="${labels[code].language}"${code === language ? ' aria-current="page"' : ''}>${languageCodes[code]}</a>`).join('')}</div></details></nav>`;
+          const quoteHref = contact ? '#demande' : routesByLanguage[language].contact;
+          const quoteLabels = {
+            fr: { email: 'Écrire à PN Services', phone: 'Appeler le' },
+            en: { email: 'Email PN Services', phone: 'Call' },
+            de: { email: 'PN Services schreiben', phone: 'Anrufen' },
+          }[language];
+          const missingBusiness = {
+            fr: "Les coordonnées seront communiquées avant la mise en ligne du site.",
+            en: "The operator’s contact details will be added before publication.",
+            de: "Die Kontaktdaten des Unternehmens werden vor der Veröffentlichung ergänzt.",
+          }[language];
           const header = read('./src/header' + suffix)
             .replace('<!-- language-switch -->', switcher)
-            .replace('{{quoteHref}}', contact ? '#demande' : english ? '/en/contact/' : '/contact/')
+            .replace('{{quoteHref}}', quoteHref)
             .replace('<!-- current-home -->', !contact ? 'aria-current="page"' : '')
             .replace('<!-- current-contact -->', contact ? 'aria-current="page"' : '');
           const indexable = published && routes.includes(route);
           return html.replace('<!-- header -->', () => header)
             .replace('<!-- footer -->', () => read('./src/footer' + suffix))
-            .replace('<!-- quick-contact-links -->', () => contactLinks(english))
+            .replace('<!-- quick-contact-links -->', () => contactLinks(language))
             .replace('<!-- quote-contact -->', () => [
-              env.BUSINESS_EMAIL && `<a href="mailto:${escapeHtml(env.BUSINESS_EMAIL)}">${english ? 'Email PN Services' : 'Écrire à PN Services'}</a>`,
-              env.BUSINESS_PHONE && `<a href="tel:${env.BUSINESS_PHONE.replace(/[^+\d]/g, '')}">${english ? 'Call' : 'Appeler le'} ${escapeHtml(env.BUSINESS_PHONE)}</a>`,
+              env.BUSINESS_EMAIL && `<a href="mailto:${escapeHtml(env.BUSINESS_EMAIL)}">${quoteLabels.email}</a>`,
+              env.BUSINESS_PHONE && `<a href="tel:${env.BUSINESS_PHONE.replace(/[^+\d]/g, '')}">${quoteLabels.phone} ${escapeHtml(env.BUSINESS_PHONE)}</a>`,
             ].filter(Boolean).join(' · '))
-            .replace('<!-- business -->', () => info || '<p>Les coordonnées seront communiquées avant la mise en ligne du site.</p>')
-            .replace('<!-- publisher -->', () => info || (english ? '<p>The operator’s contact details will be added before publication.</p>' : '<p>Les coordonnées de l’exploitant seront renseignées avant la publication du site.</p>'))
-            .replace(/href="\/(?=[#"?]|contact\/|en\/)/g, () => 'href="' + base)
+            .replace('<!-- business -->', () => info || `<p>${missingBusiness}</p>`)
+            .replace('<!-- publisher -->', () => info || `<p>${missingBusiness}</p>`)
+            .replace(/href="\/(?=[#"?]|contact\/|en\/|de\/)/g, () => 'href="' + base)
             .replace('<!-- seo -->', () => indexable
-              ? `<link rel="canonical" href="${escapeHtml(pageUrl(route))}"><meta property="og:url" content="${escapeHtml(pageUrl(route))}"><link rel="alternate" hreflang="fr-CH" href="${escapeHtml(pageUrl(frPath))}"><link rel="alternate" hreflang="en-CH" href="${escapeHtml(pageUrl(enPath))}">`
+              ? `<link rel="canonical" href="${escapeHtml(pageUrl(route))}"><meta property="og:url" content="${escapeHtml(pageUrl(route))}"><link rel="alternate" hreflang="fr-CH" href="${escapeHtml(pageUrl(frPath))}"><link rel="alternate" hreflang="en-CH" href="${escapeHtml(pageUrl(enPath))}"><link rel="alternate" hreflang="de-CH" href="${escapeHtml(pageUrl(dePath))}">`
               : '<meta name="robots" content="noindex,follow">');
         },
       },

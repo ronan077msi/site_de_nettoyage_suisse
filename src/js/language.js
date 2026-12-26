@@ -1,3 +1,6 @@
-export function localise(french, english) {
-  return document.documentElement.lang === 'en-CH' ? english : french;
+export function localise(french, english, german) {
+  const language = document.documentElement.lang;
+  if (language === 'en-CH') return english;
+  if (language === 'de-CH') return german;
+  return french;
 }
