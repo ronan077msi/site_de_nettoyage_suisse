@@ -1,0 +1,5 @@
+Quel type de service de nettoyage souhaitez-vous ?
+Nettoyage déménagement
+Nettoyage régulier
+Autre
+Planifier individuellement
